@@ -44,6 +44,46 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css?v=20261202">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.kimsclean.com/#organization", "name": "김도영특수청소", "alternateName": "김도영 특수청소", "url": "https://www.kimsclean.com/", "logo": "https://www.kimsclean.com/image/logo.png", "telephone": "+82-1800-1975", "areaServed": {"@type": "Country", "name": "대한민국"}, "sameAs": ["https://blog.naver.com/new_music"], "description": "고독사, 범죄피해 현장정리, 쓰레기집, 화재·침수, 유품정리 등 특수청소 서비스"}</script>
+    <style id="featured-broadcast-style">
+        #home.hero {height:auto; min-height:0; padding:110px 0 48px; background-attachment:scroll;}
+        #home .hero-content {padding-top:0;}
+        #home .hero-title {font-size:clamp(30px,4.2vw,54px); margin-bottom:22px;}
+        #home .hero-badge {margin-bottom:18px;}
+        #home .hero-subtitle {margin-bottom:22px;}
+        #home .hero-keywords {margin-bottom:24px;}
+        .hero-broadcast {display:block; color:#fff; text-decoration:none; max-width:950px; margin:0 auto 25px; padding:20px 22px 17px; background:rgba(13,15,20,.9); border:1px solid #b39459; border-top:3px solid #d8b574; border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.32);}
+        .hero-broadcast-label {display:block; color:#e7c58c; font-size:14px; font-weight:800; letter-spacing:.1em; margin-bottom:10px;}
+        .hero-broadcast-names {display:flex; flex-wrap:wrap; justify-content:center; gap:12px 34px; font-size:clamp(23px,3.2vw,43px); font-weight:850; line-height:1.3; letter-spacing:-.035em;}
+        .hero-broadcast-names strong {color:#e7c58c; font-weight:900;}
+        .hero-broadcast-link {display:block; color:#d9dce2; font-size:13px; margin-top:12px;}
+        .hero-broadcast:hover,.hero-broadcast:focus-visible {border-color:#fff;}
+        #media.media-section {padding:55px 0 64px; background:#111319; border-top:1px solid #b39459; scroll-margin-top:100px;}
+        #media .section-header .section-label {color:#e7c58c; margin-bottom:8px;}
+        #media .section-title {font-size:clamp(29px,4.2vw,48px); margin:10px 0 14px; line-height:1.2; letter-spacing:-.04em;}
+        .featured-media-intro {color:#cbd5e1; font-size:15px;}
+        #media .media-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:28px;}
+        #media .media-card {max-width:none; width:100%; margin:0; border-color:#41434b; background:#1b1e25;}
+        #media .media-card:hover {transform:none; border-color:#b39459;}
+        #media .media-video {height:auto; aspect-ratio:16/9; background:#07090d;}
+        #media .media-video img {display:block; width:100%; height:100%; object-fit:contain; opacity:1;}
+        #media .media-text {padding:22px 24px;}
+        #media .media-text h3 {color:#fff; font-size:clamp(24px,2.7vw,36px); letter-spacing:-.03em; margin:7px 0 10px;}
+        .broadcast-tag {display:inline-block; color:#e7c58c; font-weight:700; font-size:13px;}
+        #media .press-feature {grid-column:1/-1; display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); align-items:center;}
+        #media .press-feature .media-video {aspect-ratio:16/9;}
+        #media .press-feature .media-text h3 {font-size:clamp(20px,2.4vw,27px);}
+        @media(max-width:768px) {
+            #home.hero {padding:98px 0 30px;}
+            #home .hero-title {font-size:clamp(27px,7.4vw,38px); margin-bottom:18px;}
+            .hero-broadcast {padding:15px 10px; margin-bottom:20px;}
+            .hero-broadcast-names {flex-direction:column; gap:5px; font-size:clamp(24px,6.5vw,33px);}
+            .hero-broadcast-label {font-size:12px; margin-bottom:7px;}
+            #media.media-section {padding:36px 0 42px; scroll-margin-top:76px;}
+            #media .media-grid {grid-template-columns:minmax(0,1fr); gap:16px; margin-top:20px;}
+            #media .press-feature {grid-template-columns:minmax(0,1fr);}
+            #media .media-text {padding:17px 19px;}
+        }
+    </style>
 </head>
 
 <body>
@@ -77,12 +117,17 @@
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="hero-badge">
-                <i class="ri-award-fill"></i> 광주광역시경찰청장 감사장 수상 · SBS·KBS 제작 협조
+                <i class="ri-award-fill"></i> 광주광역시경찰청장 감사장 수상
             </div>
             <h1 class="hero-title">
                 위기에서 일상으로,<br>
                 <span class="highlight">현장 진단부터 공간 회복까지 책임집니다.</span>
             </h1>
+            <a class="hero-broadcast" href="#media" aria-label="KBS 및 SBS 방송 출연 이력 보기">
+                <span class="hero-broadcast-label">방송 출연 및 제작 협조</span>
+                <span class="hero-broadcast-names"><span><strong>KBS</strong> 추적60분</span><span><strong>SBS</strong> 그것이 알고싶다</span></span>
+                <span class="hero-broadcast-link">실제 방송 출연 모습 보기 <i class="ri-arrow-down-line" aria-hidden="true"></i></span>
+            </a>
             <p class="hero-subtitle">
                 경찰·공공기관 의뢰 수행 경험을 바탕으로<br>
                 대표가 직접 현장 진단과 작업을 책임지고, 개인정보 보호를 원칙으로 합니다.
@@ -103,6 +148,56 @@
                     style="border-color: rgba(255,255,255,0.25); color: #cbd5e1; margin-bottom: 0;">
                     <i class="ri-computer-line"></i> PC 버전으로 보기
                 </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section class="media-section" id="media">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-label">MEDIA &amp; PRESS</div>
+                <p class="featured-media-intro">특수청소 현장과 사회적 고립 문제를 다룬 방송 및 언론 보도</p>
+                <h2 class="section-title">KBS · SBS 방송 출연 및 제작 협조 이력</h2>
+            </div>
+            <div class="media-grid">
+                <div class="media-card">
+                    <div class="media-video">
+                        <!-- 사진 링크 자리 1 -->
+                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/zDbzFd8P/Kakao-Talk-20251101-171355693-01.jpg"
+                            alt="KBS 추적 60분 출연">
+                        
+                    </div>
+                    <div class="media-text">
+                        <span class="broadcast-tag">방송 출연 · 제작 협조</span>
+                        <h3>KBS 추적60분</h3>
+                        <p>특수청소 현장 및 사회적 고립 문제 관련 방송 출연과 제작 협조.</p>
+                    </div>
+                </div>
+                <div class="media-card">
+                    <div class="media-video">
+                        <!-- 사진 링크 자리 2 -->
+                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/4xhpCv62/hwamyeon-kaebcheo-2026-05-28-145523.png" alt="SBS 그것이 알고싶다 출연">
+                        
+                    </div>
+                    <div class="media-text">
+                        <span class="broadcast-tag">인터뷰 · 제작 협조</span>
+                        <h3>SBS 그것이 알고싶다</h3>
+                        <p>특수청소 관련 인터뷰 및 방송 제작 협조.</p>
+                    </div>
+                </div>
+                <div class="media-card press-feature">
+                    <div class="media-video">
+                        <!-- 사진 링크 자리 3 -->
+                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/BZHWvRqj/hompi-galmuli-kaebcheo.png" alt="파이낸셜뉴스 보도">
+                        <a class="play-btn" href="https://www.fnnews.com/news/202603060650148628" target="_blank" rel="noopener noreferrer" aria-label="파이낸셜뉴스 기사 원문"><i class="ri-article-line"></i></a>
+                    </div>
+                    <div class="media-text">
+                        <h3>파이낸셜뉴스<br>"죽음 뒤에야 열린 문"(한승곤 기자)</h3>
+                        <p>고독사 현장에서 수거한 '망가진 안전망' 심층 보도. 단순히 쓰레기를 치우는 것을 넘어 공간의 의미를 되찾는 진정한 가치 조명.</p>
+                        <a class="detail-link" href="https://www.fnnews.com/news/202603060650148628" target="_blank" rel="noopener noreferrer">기사 원문 보기 →</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -138,7 +233,6 @@
         <div class="container">
             <h3 class="partners-title">공공기관 의뢰 및 방송 제작 협조 이력</h3>
             <div class="reference-band"><span>광주광역시경찰청장 감사장</span><span>KBS 추적60분</span><span>SBS 그것이 알고싶다</span><span>파이낸셜뉴스</span></div>
-            <p class="reference-note">수상 및 제작 협조·보도 이력이며 기관의 공식 추천을 의미하지 않습니다.</p>
         </div>
     </section>
 
@@ -188,53 +282,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Media Section -->
-    <section class="media-section" id="media">
-        <div class="container">
-            <div class="section-header text-center">
-                <div class="section-label">MEDIA & PRESS</div>
-                <h2 class="section-title">방송 및 언론이 주목한 김도영 특수청소</h2>
-            </div>
-            <div class="media-grid">
-                <div class="media-card">
-                    <div class="media-video">
-                        <!-- 사진 링크 자리 1 -->
-                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/zDbzFd8P/Kakao-Talk-20251101-171355693-01.jpg"
-                            alt="KBS 추적 60분 출연">
-                        
-                    </div>
-                    <div class="media-text">
-                        <h3>KBS &lt;추적 60분&gt;</h3>
-                        <p>쓰레기집 등 특수청소 현장의 참혹한 실태와 사회적 고립 문제에 대한 전문가 자문 및 현장 복구 작업 방영.</p>
-                    </div>
-                </div>
-                <div class="media-card">
-                    <div class="media-video">
-                        <!-- 사진 링크 자리 2 -->
-                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/4xhpCv62/hwamyeon-kaebcheo-2026-05-28-145523.png" alt="SBS 그것이 알고싶다 출연">
-                        
-                    </div>
-                    <div class="media-text">
-                        <h3>SBS &lt;그것이 알고싶다&gt;</h3>
-                        <p>강력범죄 및 특수청소 관련 자문 및 제작 협조</p>
-                    </div>
-                </div>
-                <div class="media-card">
-                    <div class="media-video">
-                        <!-- 사진 링크 자리 3 -->
-                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/BZHWvRqj/hompi-galmuli-kaebcheo.png" alt="파이낸셜뉴스 보도">
-                        <a class="play-btn" href="https://www.fnnews.com/news/202603060650148628" target="_blank" rel="noopener noreferrer" aria-label="파이낸셜뉴스 기사 원문"><i class="ri-article-line"></i></a>
-                    </div>
-                    <div class="media-text">
-                        <h3>파이낸셜뉴스<br>"죽음 뒤에야 열린 문"(한승곤 기자)</h3>
-                        <p>고독사 현장에서 수거한 '망가진 안전망' 심층 보도. 단순히 쓰레기를 치우는 것을 넘어 공간의 의미를 되찾는 진정한 가치 조명.</p>
-                        <a class="detail-link" href="https://www.fnnews.com/news/202603060650148628" target="_blank" rel="noopener noreferrer">기사 원문 보기 →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Services Section -->
     <section class="services-banner" id="services">
