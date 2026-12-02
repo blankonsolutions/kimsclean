@@ -16,17 +16,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1.0">
     <script>
-        if (localStorage.getItem('prefer-pc-version') === 'true') {
-            document.getElementById('viewportMeta').setAttribute('content', 'width=1200');
-        }
+        try {
+            if (localStorage.getItem('prefer-pc-version') === 'true') {
+                document.getElementById('viewportMeta').setAttribute('content', 'width=1200');
+            }
+        } catch (_) { /* Use responsive layout when storage is unavailable. */ }
     </script>
-    <title>김도영 특수청소 - 고독사, 쓰레기집, 강력범죄 현장 전문</title>
-    <meta name="description" content="고독사, 쓰레기집, 강력범죄현장 등 특수 청소 및 완벽 복원 서비스. 100% 비밀 보장, 24시간 긴급출동.">
+    <title>김도영특수청소 | 전국 고독사·범죄피해 현장정리·공공기관 특수청소</title>
+    <meta name="description" content="고독사, 강력범죄 피해현장정리, 쓰레기집, 화재·침수 복원. 대표 직접 현장 책임, 경찰·공공기관 의뢰 수행 경험, 전국 긴급출동 상담 1800-1975.">
     <!-- Open Graph (KakaoTalk, Facebook Share) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="김도영 특수청소 - 프리미엄 극한환경 복원 솔루션">
-    <meta property="og:description" content="고독사, 쓰레기집, 강력범죄현장 등 특수 청소 및 완벽 복원 서비스. 100% 비밀 보장, 24시간 긴급출동.">
-    <meta property="og:image" content="G:\01_사업_및_업무\디에스종합환경\홈피코드\코딩\kimsclean\kimsclean\image\logo.png">
+    <meta property="og:title" content="김도영특수청소 | 위기에서 일상으로">
+    <meta property="og:description" content="고독사, 강력범죄 피해현장정리, 쓰레기집, 화재·침수 복원. 대표 직접 현장 책임, 경찰·공공기관 의뢰 수행 경험, 전국 긴급출동 상담 1800-1975.">
+    <meta property="og:image" content="https://www.kimsclean.com/image/share.jpg">
+    <meta property="og:image:alt" content="김도영특수청소 전국 출동 상담 1800-1975">
+    <meta property="og:url" content="https://www.kimsclean.com/">
+    <meta property="og:locale" content="ko_KR">
+    <link rel="canonical" href="https://www.kimsclean.com/">
+    <link rel="icon" href="image/logo.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <!-- Fonts -->
@@ -35,7 +42,8 @@
     <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+    <link rel="stylesheet" href="css/style.css?v=20261202">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.kimsclean.com/#organization", "name": "김도영특수청소", "alternateName": "김도영 특수청소", "url": "https://www.kimsclean.com/", "logo": "https://www.kimsclean.com/image/logo.png", "telephone": "+82-1800-1975", "areaServed": {"@type": "Country", "name": "대한민국"}, "sameAs": ["https://blog.naver.com/new_music"], "description": "고독사, 범죄피해 현장정리, 쓰레기집, 화재·침수, 유품정리 등 특수청소 서비스"}</script>
 </head>
 
 <body>
@@ -47,16 +55,18 @@
     <!-- Navbar -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="#" class="logo">김도영 <span>특수청소</span></a>
-            <nav class="nav-links">
+            <a href="#home" class="logo">김도영 <span>특수청소</span></a>
+            <nav class="nav-links" id="main-nav" aria-label="주 메뉴">
                 <a href="#home">HOME</a>
                 <a href="#services">서비스안내</a>
                 <a href="#media">현장사진/미디어</a>
-                <a href="#roadmap">사업부 로드맵</a>
+                <a href="#roadmap">작업절차</a>
+                <a href="public.html">공공기관</a>
+                <a href="knowledge.html">기술자료</a>
                 <a href="#contact">문의하기</a>
             </nav>
             <a href="tel:1800-1975" class="btn-primary-small">📞 CALL NOW</a>
-            <button class="mobile-menu-btn"><i class="ri-menu-line"></i></button>
+            <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav"><i class="ri-menu-line"></i></button>
         </div>
     </header>
 
@@ -67,15 +77,15 @@
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="hero-badge">
-                <i class="ri-award-fill"></i> 경찰청 표창 수여 및 SBS·KBS 특수청소 제작지원 및 출연
+                <i class="ri-award-fill"></i> 광주광역시경찰청장 감사장 수상 · SBS·KBS 제작 협조
             </div>
             <h1 class="hero-title">
                 위기에서 일상으로,<br>
-                <span class="highlight">가장 힘든 순간을 완벽히 정리합니다.</span>
+                <span class="highlight">현장 진단부터 공간 회복까지 책임집니다.</span>
             </h1>
             <p class="hero-subtitle">
-                수많은 관공서와 방송이 검증한 기술력. 어떠한 참혹한 현장이라도<br>
-                100% 비밀 보장 원칙 아래 24시간 언제든 흔적 없이 복구합니다.
+                경찰·공공기관 의뢰 수행 경험을 바탕으로<br>
+                대표가 직접 현장 진단과 작업을 책임지고, 개인정보 보호를 원칙으로 합니다.
             </p>
             <div class="hero-keywords">
                 <span>고독사</span>
@@ -102,17 +112,17 @@
         <div class="container">
             <div class="trust-card">
                 <div class="trust-text">
-                    <h2>관공서가 검증한<br>확실한 특수청소 전문성</h2>
-                    <p>경찰청 표창 수여 및 관공서 협력 실적을 바탕으로, 어떠한 참혹한 현장도 가장 안전하고 완벽하게 복원합니다.</p>
+                    <h2>경찰·공공기관 의뢰 경험을 갖춘<br>특수청소 전문기업</h2>
+                    <p>광주광역시경찰청장 감사장 수상 및 공공기관 의뢰 수행 경험을 바탕으로 현장 특성에 맞는 공정을 계획합니다.</p>
                 </div>
                 <div class="trust-features">
                     <div class="trust-item">
-                        <div class="trust-icon">인증</div>
-                        <h3>경찰청 표창</h3>
+                        <div class="trust-icon">수상</div>
+                        <h3>경찰청장 감사장</h3>
                     </div>
                     <div class="trust-item">
                         <div class="trust-icon">보장</div>
-                        <h3>100% 비밀보장</h3>
+                        <h3>개인정보 보호</h3>
                     </div>
                     <div class="trust-item">
                         <div class="trust-icon">전문</div>
@@ -126,49 +136,36 @@
     <!-- Partners / Logos -->
     <section class="partners-section">
         <div class="container">
-            <h3 class="partners-title">김도영특수청소의 독보적인 전문성은 공공기관의 엄격한 기준을 충족합니다</h3>
-            <div class="logo-slider">
-                <div class="logo-track">
-                    <div class="logo-slide"><img src="https://i.postimg.cc/YSw5wGZR/gwangjugyeongchalcheong.png"
-                            alt="광주경찰청"></div>
-                    <div class="logo-slide"><img src="https://i.postimg.cc/W1LV2bHn/chujeog60bun.png" alt="추적60분"></div>
-                    <div class="logo-slide"><img src="https://i.postimg.cc/3J4V4FHZ/gwangjugwang-yeogsi.png"
-                            alt="광주광역시"></div>
-                    <!-- Duplicate for loop -->
-                    <div class="logo-slide"><img src="https://i.postimg.cc/YSw5wGZR/gwangjugyeongchalcheong.png"
-                            alt="광주경찰청"></div>
-                    <div class="logo-slide"><img src="https://i.postimg.cc/W1LV2bHn/chujeog60bun.png" alt="추적60분"></div>
-                    <div class="logo-slide"><img src="https://i.postimg.cc/3J4V4FHZ/gwangjugwang-yeogsi.png"
-                            alt="광주광역시"></div>
-                </div>
-            </div>
+            <h3 class="partners-title">공공기관 의뢰 및 방송 제작 협조 이력</h3>
+            <div class="reference-band"><span>광주광역시경찰청장 감사장</span><span>KBS 추적60분</span><span>SBS 그것이 알고싶다</span><span>파이낸셜뉴스</span></div>
+            <p class="reference-note">수상 및 제작 협조·보도 이력이며 기관의 공식 추천을 의미하지 않습니다.</p>
         </div>
     </section>
 
     <!-- 4.html : Trust Promise Section -->
     <div class="trust-promise-section">
         <div class="anti-subcontract-banner">
-            무책임한 과장 광고, 외주 인력 떠넘기기 등 타 업체의 관행을 절대 하지 않습니다.
+            대표가 직접 현장에 출동하고, 작업 범위와 책임을 명확하게 안내합니다.
         </div>
         <div class="promise-header">
-            <div class="promise-title">오직 완벽한 복원만을 위한 3가지 원칙</div>
-            <div class="promise-subtitle">김도영 특수청소가 전국 1등 신뢰를 받는 이유입니다.</div>
+            <div class="promise-title">현장 회복을 위한 3가지 원칙</div>
+            <div class="promise-subtitle">김도영특수청소의 업무 수행 기준입니다.</div>
         </div>
         <div class="promise-grid">
             <div class="promise-card">
                 <div class="card-icon">🛡️</div>
                 <div class="card-title">대표 직접 현장 출동</div>
-                <div class="card-desc">상담만 하고 빠지는 하청 업체와 다릅니다. 책임자인 대표와 훈련된 전문 인력이 직접 현장을 통제하고 지휘합니다.</div>
+                <div class="card-desc">책임자인 대표와 전문 인력이 직접 현장에 출동하여 작업을 지휘합니다.</div>
             </div>
             <div class="promise-card">
                 <div class="card-icon">⏱️</div>
                 <div class="card-title">24시간 신속 대응</div>
-                <div class="card-desc">위기 상황에 주말, 밤낮은 없습니다. 대한민국 전 지역 어디든 24시간 이내에 긴급 출동하여 문제를 해결합니다.</div>
+                <div class="card-desc">전국 24시간 이내 긴급출동을 목표로 대응합니다. 현장 위치와 일정에 따라 출동 가능 시점을 안내합니다.</div>
             </div>
             <div class="promise-card">
                 <div class="card-icon">💵</div>
-                <div class="card-title">지역 추가비용 ZERO</div>
-                <div class="card-desc">거리가 멀다고 부르는 게 값이 되지 않습니다. 정직한 견적과 투명한 절차를 통해 지역에 따른 추가 비용을 일절 받지 않습니다.</div>
+                <div class="card-title">투명한 견적</div>
+                <div class="card-desc">오염 범위와 자재, 작업 공정 등을 확인하여 견적과 작업 범위를 사전에 안내합니다.</div>
             </div>
         </div>
     </div>
@@ -203,9 +200,9 @@
                 <div class="media-card">
                     <div class="media-video">
                         <!-- 사진 링크 자리 1 -->
-                        <img src="https://i.postimg.cc/zDbzFd8P/Kakao-Talk-20251101-171355693-01.jpg"
+                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/zDbzFd8P/Kakao-Talk-20251101-171355693-01.jpg"
                             alt="KBS 추적 60분 출연">
-                        <div class="play-btn"><i class="ri-play-fill"></i></div>
+                        
                     </div>
                     <div class="media-text">
                         <h3>KBS &lt;추적 60분&gt;</h3>
@@ -215,9 +212,8 @@
                 <div class="media-card">
                     <div class="media-video">
                         <!-- 사진 링크 자리 2 -->
-                        <img src="https://i.postimg.cc/4xhpCv62/hwamyeon-kaebcheo-2026-05-28-145523.png
-" alt="SBS 그것이 알고싶다 출연">
-                        <div class="play-btn"><i class="ri-play-fill"></i></div>
+                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/4xhpCv62/hwamyeon-kaebcheo-2026-05-28-145523.png" alt="SBS 그것이 알고싶다 출연">
+                        
                     </div>
                     <div class="media-text">
                         <h3>SBS &lt;그것이 알고싶다&gt;</h3>
@@ -227,12 +223,13 @@
                 <div class="media-card">
                     <div class="media-video">
                         <!-- 사진 링크 자리 3 -->
-                        <img src="https://i.postimg.cc/BZHWvRqj/hompi-galmuli-kaebcheo.png" alt="파이낸셜뉴스 보도">
-                        <div class="play-btn"><i class="ri-article-line"></i></div>
+                        <img loading="lazy" decoding="async" src="https://i.postimg.cc/BZHWvRqj/hompi-galmuli-kaebcheo.png" alt="파이낸셜뉴스 보도">
+                        <a class="play-btn" href="https://www.fnnews.com/news/202603060650148628" target="_blank" rel="noopener noreferrer" aria-label="파이낸셜뉴스 기사 원문"><i class="ri-article-line"></i></a>
                     </div>
                     <div class="media-text">
-                        <h3>파이낸셜뉴스<br>"죽음 뒤에야 열리는 문"(한승곤 기자)</h3>
+                        <h3>파이낸셜뉴스<br>"죽음 뒤에야 열린 문"(한승곤 기자)</h3>
                         <p>고독사 현장에서 수거한 '망가진 안전망' 심층 보도. 단순히 쓰레기를 치우는 것을 넘어 공간의 의미를 되찾는 진정한 가치 조명.</p>
+                        <a class="detail-link" href="https://www.fnnews.com/news/202603060650148628" target="_blank" rel="noopener noreferrer">기사 원문 보기 →</a>
                     </div>
                 </div>
             </div>
@@ -249,7 +246,7 @@
                 </div>
                 <div class="service-col">
                     <h3>쓰레기집</h3>
-                    <p>방치된 쓰레기집 대청소<br>악취 및 해충 박멸, 정리수납</p>
+                    <p>방치된 쓰레기집 대청소<br>악취 제거 및 위생 정비, 정리수납</p>
                 </div>
                 <div class="service-col">
                     <h3>화재/침수</h3>
@@ -271,8 +268,8 @@
         <div class="container">
             <div class="section-header text-center">
                 <div class="section-label">ROADMAP</div>
-                <h2 class="section-title">김도영 특수청소만의 완벽 복원 3-STEP 솔루션</h2>
-                <p class="section-subtitle">단순한 청소를 넘어, 공간의 완벽한 재생과 사회적 가치 실현을 향해 나아갑니다.</p>
+                <h2 class="section-title">현장 진단부터 공간 회복까지 3단계</h2>
+                <p class="section-subtitle">현장 특성에 맞춰 공정을 결정하고, 작업 결과를 확인합니다.</p>
             </div>
             <div class="timeline">
                 <div class="timeline-item">
@@ -286,20 +283,21 @@
                     <div class="timeline-icon"><i class="ri-tools-line"></i></div>
                     <div class="timeline-content">
                         <h3>STEP 02. 전문 특수 장비 투입</h3>
-                        <p>산업용 탈취기, 특수 약품, 자외선 살균기 등 일반 청소업체가 보유하지 않은 전문 장비를 집중 운용합니다.</p>
+                        <p>오염 특성과 자재에 따라 적합한 장비 및 세정·탈취·소독 공정을 선정합니다.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-icon"><i class="ri-sparkling-line"></i></div>
                     <div class="timeline-content">
                         <h3>STEP 03. 원상 복구 및 철저한 방역</h3>
-                        <p>혈흔, 그을음 등을 완벽히 제거하고 유해균과 악취를 뿌리 뽑아 공간을 100% 복원합니다.</p>
+                        <p>오염원 제거와 필요 공정을 수행하고 작업 범위 및 잔여 보완 사항을 확인합니다.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <section class="detail-section" aria-labelledby="expertise-title"><div class="container"><div class="section-header text-center"><div class="section-label">EXPERTISE</div><h2 class="section-title" id="expertise-title">현장 진단과 공공기관 업무 대응</h2></div><div class="detail-grid"><a class="detail-card" href="public.html"><h3>경찰·공공기관 업무 안내</h3><p>현장 인계 확인, 견적·작업 범위 협의, 결과보고와 검수 안내</p><span class="detail-link">자세히 보기 →</span></a><a class="detail-card" href="knowledge.html"><h3>특수청소 기술자료</h3><p>특수청소의 진단 기준, 오염원 제거와 탈취·소독, 비용 산정 기준</p><span class="detail-link">자세히 보기 →</span></a></div></div></section>
     <!-- Contact Form Section -->
     <section class="contact-section" id="contact">
         <div class="container">
@@ -326,7 +324,7 @@
                         </a>
                     </div>
                     <!-- Naver Blog Button -->
-                    <a href="https://blog.naver.com/new_music" target="_blank" class="blog-btn">
+                    <a href="https://blog.naver.com/new_music" target="_blank" rel="noopener noreferrer" class="blog-btn">
                         <i class="ri-book-open-fill"></i> 네이버 블로그 바로가기
                     </a>
                     <div class="contact-note">
@@ -345,17 +343,17 @@
                         <div class="form-group">
                             <label>연락처 <span class="required">*</span></label>
                             <div class="phone-inputs">
-                                <input type="text" name="phone1" maxlength="3" required> -
-                                <input type="text" name="phone2" maxlength="4" required> -
-                                <input type="text" name="phone3" maxlength="4" required>
+                                <input type="text" name="phone1" maxlength="3" inputmode="numeric" pattern="[0-9]+" required> -
+                                <input type="text" name="phone2" maxlength="4" inputmode="numeric" pattern="[0-9]+" required> -
+                                <input type="text" name="phone3" maxlength="4" inputmode="numeric" pattern="[0-9]+" required>
                             </div>
                         </div>
                         <div class="form-group">
                             <label>연락처확인(오기입 방지) <span class="required">*</span></label>
                             <div class="phone-inputs">
-                                <input type="text" name="phone_confirm1" maxlength="3" required> -
-                                <input type="text" name="phone_confirm2" maxlength="4" required> -
-                                <input type="text" name="phone_confirm3" maxlength="4" required>
+                                <input type="text" name="phone_confirm1" maxlength="3" inputmode="numeric" pattern="[0-9]+" required> -
+                                <input type="text" name="phone_confirm2" maxlength="4" inputmode="numeric" pattern="[0-9]+" required> -
+                                <input type="text" name="phone_confirm3" maxlength="4" inputmode="numeric" pattern="[0-9]+" required>
                             </div>
                         </div>
                         <div class="form-group">
@@ -371,17 +369,18 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>현장 주소 <span class="required">*</span></label>
-                            <input type="text" name="address" placeholder="대략적인 현장 주소를 입력해주세요 (예: 서울시 강남구)" required>
+                            <label>현장 지역 <span class="required">*</span></label>
+                            <input type="text" name="address" placeholder="시·군·구까지만 입력 (예: 서울시 강남구)" required>
                         </div>
                         <div class="form-group">
                             <label>상세 내용</label>
                             <textarea name="message" rows="4"
-                                placeholder="현재 상황이나 요청사항을 상세히 적어주시면 정확한 상담에 도움이 됩니다."></textarea>
+                                placeholder="필요한 작업과 요청사항만 적어주세요. 피해자 정보나 상세 주소는 입력하지 마세요."></textarea>
                         </div>
 
+                        <p class="form-notice">입력한 상담 정보는 기존 외부 문의 접수 서비스(Formspree)를 통해 전송됩니다. 상세 주소, 피해자 정보, 사건번호 등 민감한 정보는 입력하지 마세요. 사진은 상담 후 필요한 범위에서만 전달해 주세요.</p>
                         <button type="submit" class="submit-btn">무료 견적 요청하기</button>
-                        <a href="https://pf.kakao.com/_xlxdQhX/chat" target="_blank" class="kakao-btn">
+                        <a href="https://pf.kakao.com/_xlxdQhX/chat" target="_blank" rel="noopener noreferrer" class="kakao-btn">
                             <i class="ri-chat-3-fill"></i> 카카오톡으로 현장 사진 전송하기
                         </a>
                         <p class="kakao-desc">
@@ -450,7 +449,7 @@
             <div class="ceo-image">
                 <!-- CEO 대표 사진 자리 -->
                 <div class="ceo-image-wrapper">
-                    <img src="https://i.postimg.cc/fRQPJr5n/peulopilsajin.jpg" alt="김도영 대표">
+                    <img loading="lazy" decoding="async" src="https://i.postimg.cc/fRQPJr5n/peulopilsajin.jpg" alt="김도영 대표">
                     <div class="ceo-award-badge">
                         제79주년 경찰의 날 기념<br>
                         <span class="highlight-text">광주광역시경찰청장</span> 감사장 수상
@@ -459,11 +458,10 @@
             </div>
             <div class="ceo-content">
                 <div class="ceo-label">CEO MESSAGE</div>
-                <h2 class="ceo-title">위기에서 일상으로,<br>가장 힘든 순간을 완벽히 정리합니다.</h2>
+                <h2 class="ceo-title">위기에서 일상으로,<br>현장 진단부터 공간 회복까지 책임집니다.</h2>
                 <p class="ceo-desc">특수청소는 단순히 오염물을 치우는 작업이 아닙니다. 남겨진 분들의 슬픔을 위로하고, 참혹한 현장을 다시 평온한 일상으로 되돌리는 엄숙하고 책임감 있는
                     과정입니다.</p>
-                <p class="ceo-desc">경찰청 협력업체로서 강력범죄 피해 현장, 고독사 등 가장 극단적인 상황 속에서도 변함없는 전문성과 100% 비밀 보장 원칙을 지켜왔습니다. 어떠한
-                    현장이라도 대표인 제가 직접 출동하여 완벽하게 복원할 것을 약속드립니다.</p>
+                <p class="ceo-desc">경찰과 공공기관의 의뢰를 수행하며 강력범죄 피해현장정리, 고독사 등 다양한 현장을 경험했습니다. 대표인 제가 직접 현장을 책임지고, 피해자와 유가족의 개인정보 보호를 중요하게 생각합니다.</p>
                 <div class="ceo-signature">
                     김도영특수청소 대표 <strong>김도영</strong> 올림
                 </div>
@@ -477,40 +475,21 @@
             <div class="section-header text-center">
                 <div class="section-label">PORTFOLIO</div>
                 <h2 class="section-title">현장 사진 갤러리</h2>
-                <p class="section-subtitle">참혹한 현장이 평온한 일상으로 복원되는 과정을 투명하게 공개합니다.</p>
+                <p class="section-subtitle">현장 작업 기록을 소개합니다. 피해자와 의뢰인의 사생활 보호를 우선합니다.</p>
             </div>
             <div class="gallery-grid">
-                <!-- 갤러리 이미지 자리 -->
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=600&q=80"
-                        alt="현장사진 1">
-                    <div class="gallery-overlay"><span>고독사 현장 복구</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1628151015968-3a4429e9ef04?auto=format&fit=crop&w=600&q=80"
-                        alt="현장사진 2">
-                    <div class="gallery-overlay"><span>쓰레기집 특수청소</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80"
-                        alt="현장사진 3">
-                    <div class="gallery-overlay"><span>화재 복구 현장</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=600&q=80"
-                        alt="현장사진 4">
-                    <div class="gallery-overlay"><span>침수 피해 복구</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1584464457692-7236d933e728?auto=format&fit=crop&w=600&q=80"
-                        alt="현장사진 5">
-                    <div class="gallery-overlay"><span>강력범죄 현장</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1628151016629-9dc4787a4163?auto=format&fit=crop&w=600&q=80"
-                        alt="현장사진 6">
-                    <div class="gallery-overlay"><span>혈흔 및 악취 제거</span></div>
-                </div>
+                <div class="gallery-item"><img src="image/gallery/1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 1"><div class="gallery-overlay"><span>현장 작업 기록 1</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/2.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 2"><div class="gallery-overlay"><span>현장 작업 기록 2</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/3.webp" width="756" height="1008" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 3"><div class="gallery-overlay"><span>현장 작업 기록 3</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/4.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 4"><div class="gallery-overlay"><span>현장 작업 기록 4</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/5.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 5"><div class="gallery-overlay"><span>현장 작업 기록 5</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/6.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 6"><div class="gallery-overlay"><span>현장 작업 기록 6</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/7.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 7"><div class="gallery-overlay"><span>현장 작업 기록 7</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/8.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 8"><div class="gallery-overlay"><span>현장 작업 기록 8</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/9.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 9"><div class="gallery-overlay"><span>현장 작업 기록 9</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/10.webp" width="1440" height="811" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 10"><div class="gallery-overlay"><span>현장 작업 기록 10</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/11.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 11"><div class="gallery-overlay"><span>현장 작업 기록 11</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/12.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 12"><div class="gallery-overlay"><span>현장 작업 기록 12</span></div></div>
             </div>
         </div>
     </section>
@@ -532,12 +511,12 @@
     </footer>
 
     <!-- Mobile Floating Call Button -->
-    <a href="tel:1800-1975" class="mobile-floating-call">
+    <a href="tel:1800-1975" class="mobile-floating-call" aria-label="1800-1975 전화 상담">
         <i class="ri-phone-fill"></i>
     </a>
 
     <!-- Scripts -->
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=20261202" defer></script>
 </body>
 
 </html>

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileBtn) {
         mobileBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
+            mobileBtn.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
             const icon = mobileBtn.querySelector('i');
             if (navLinks.classList.contains('active')) {
                 icon.classList.remove('ri-menu-line');
@@ -51,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             navLinks.classList.remove('active'); // Close mobile menu if open
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
             if (mobileBtn) {
                 const icon = mobileBtn.querySelector('i');
                 if (icon) {
@@ -72,80 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-
-    // 6. Dynamic Gallery Auto-Loader
-    // 사용법: index.html이 있는 폴더에 image/gallery/ 폴더를 만들고
-    // 1.jpg, 2.png, 3.jpeg 등 숫자로 이름을 붙여서 저장하면 자동으로 불러옵니다.
-    // 끊기지 않고 연속된 숫자로 올려야 하며 (예: 1, 2, 3...) 등록된 이미지가 없으면 기본 샘플 이미지가 표시됩니다.
-    const galleryGrid = document.querySelector('.gallery-grid');
-    if (galleryGrid) {
-        const basePath = 'image/gallery/';
-        const maxImages = 50; // 최대 검사할 이미지 개수
-        let loadedCount = 0;
-
-        // 로컬 이미지가 없을 경우를 대비한 기존 정적 이미지 백업
-        const fallbackItems = Array.from(galleryGrid.children);
-
-        function checkAndAddImage(index) {
-            if (index > maxImages) {
-                if (loadedCount === 0) {
-                    galleryGrid.innerHTML = '';
-                    fallbackItems.forEach(item => galleryGrid.appendChild(item));
-                }
-                return;
-            }
-
-            const extensions = ['jpg', 'png', 'jpeg', 'JPG', 'PNG', 'JPEG'];
-            let extIndex = 0;
-
-            function tryNextExtension() {
-                if (extIndex >= extensions.length) {
-                    // 모든 확장자(jpg, png, jpeg 등)에 대해 파일이 없을 경우 로딩을 중단합니다.
-                    if (loadedCount === 0) {
-                        galleryGrid.innerHTML = '';
-                        fallbackItems.forEach(item => galleryGrid.appendChild(item));
-                    }
-                    return;
-                }
-
-                const ext = extensions[extIndex];
-                const imgSrc = `${basePath}${index}.${ext}`;
-                const img = new Image();
-                img.src = imgSrc;
-
-                img.onload = function () {
-                    // 첫 이미지를 성공적으로 불러오면 기존 샘플 이미지 비우기
-                    if (loadedCount === 0) {
-                        galleryGrid.innerHTML = '';
-                    }
-                    loadedCount++;
-
-                    const galleryItem = document.createElement('div');
-                    galleryItem.className = 'gallery-item';
-                    galleryItem.innerHTML = `
-                        <img src="${imgSrc}" alt="현장사진 ${index}">
-                        <div class="gallery-overlay"><span>현장 복원 작업 ${index}</span></div>
-                    `;
-
-                    galleryGrid.appendChild(galleryItem);
-
-                    // 다음 이미지(index + 1) 검사 시작
-                    checkAndAddImage(index + 1);
-                };
-
-                img.onerror = function () {
-                    // 해당 확장자가 없으면 다음 확장자로 시도
-                    extIndex++;
-                    tryNextExtension();
-                };
-            }
-
-            tryNextExtension();
-        }
-
-        // 1번 이미지부터 차례대로 탐색 시작
-        checkAndAddImage(1);
-    }
 
     // 7. Contact Form Phone Verification & UX Improvements
     const inquiryForm = document.querySelector('.inquiry-form');
@@ -191,40 +119,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 8. Media Play Simulation (In-place Ken Burns motion)
-    const mediaVideos = document.querySelectorAll('.media-video');
-
-    if (mediaVideos.length > 0) {
-        mediaVideos.forEach((videoContainer) => {
-            const playBtn = videoContainer.querySelector('.play-btn');
-            
-            const startSimulation = (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                // Avoid double triggering
-                if (videoContainer.classList.contains('is-moving')) return;
-                
-                videoContainer.classList.add('is-moving');
-                
-                // Stop and reset after 3 seconds
-                setTimeout(() => {
-                    videoContainer.classList.remove('is-moving');
-                }, 3000);
-            };
-
-            if (playBtn) {
-                playBtn.addEventListener('click', startSimulation);
-            }
-            videoContainer.addEventListener('click', startSimulation);
-        });
-    }
-
     // 9. PC Version Toggle
     const pcViewBtns = document.querySelectorAll('#pcViewBtn, #heroPcViewBtn');
     if (pcViewBtns.length > 0) {
         // Update button text depending on current preference on load
-        const isPC = localStorage.getItem('prefer-pc-version') === 'true';
+        let isPC = false;
+        try { isPC = localStorage.getItem('prefer-pc-version') === 'true'; } catch (_) {}
         pcViewBtns.forEach(btn => {
             if (isPC) {
                 btn.innerHTML = '<i class="ri-phone-line"></i> 모바일 버전으로 보기';
@@ -234,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
+                try {
                 const currentlyPC = localStorage.getItem('prefer-pc-version') === 'true';
                 if (currentlyPC) {
                     localStorage.setItem('prefer-pc-version', 'false');
@@ -242,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 // Reload to apply new viewport configuration immediately
                 window.location.reload();
+                } catch (_) { alert('브라우저 저장소를 사용할 수 없어 화면 모드를 변경할 수 없습니다.'); }
             });
         });
     }
