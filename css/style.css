@@ -1960,3 +1960,344 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Menu remains visible if icon font fails to load. */
 @media(max-width:768px){ .mobile-menu-btn { min-width:44px; min-height:44px; line-height:1; } .mobile-menu-btn i{display:none;} .mobile-menu-btn::before{content:'☰';} .mobile-menu-btn[aria-expanded="true"]::before{content:'×';} }
+
+
+/* ================= MOBILE TYPOGRAPHY HOTFIX 2026-12-03 ================= */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 96px;
+    }
+
+    .container,
+    .nav-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .navbar {
+        padding: 16px 0;
+    }
+
+    .logo {
+        font-size: 20px;
+        line-height: 1.1;
+    }
+
+    .hero {
+        padding: 110px 0 52px;
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding-top: 28px;
+    }
+
+    .hero-badge {
+        max-width: 100%;
+        white-space: normal;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-title,
+    .trust-text h2,
+    .partners-title,
+    .section-title,
+    .promise-title,
+    .kims-service-title,
+    .philosophy-main-title,
+    .ceo-title,
+    .info-content h1,
+    .info-content h2 {
+        word-break: keep-all;
+        overflow-wrap: normal;
+        text-wrap: balance;
+        letter-spacing: -0.03em;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-title {
+        font-size: 30px;
+        line-height: 1.38;
+        max-width: 11.5em;
+        margin-bottom: 18px;
+    }
+
+    .hero-title .highlight {
+        display: inline-block;
+        max-width: 10.8em;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+        line-height: 1.75;
+        max-width: 19em;
+        margin-left: auto;
+        margin-right: auto;
+        text-wrap: pretty;
+        word-break: keep-all;
+    }
+
+    .hero-keywords {
+        justify-content: center;
+        gap: 10px;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 30px;
+    }
+
+    .hero-keywords span {
+        min-width: 92px;
+        text-align: center;
+        padding: 10px 14px;
+        font-size: 13px;
+        line-height: 1.2;
+    }
+
+    .trust-card {
+        padding: 34px 18px;
+        gap: 24px;
+    }
+
+    .trust-text h2 {
+        font-size: 24px;
+        line-height: 1.42;
+        max-width: 9.5em;
+        margin-bottom: 14px;
+    }
+
+    .trust-text p {
+        font-size: 15px;
+        line-height: 1.72;
+        max-width: 19em;
+        margin-left: auto;
+        margin-right: auto;
+        word-break: keep-all;
+        text-wrap: pretty;
+    }
+
+    .trust-features {
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .trust-item {
+        padding: 20px 10px;
+        min-width: 0;
+    }
+
+    .trust-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .trust-item h3 {
+        font-size: 14px;
+        line-height: 1.35;
+        word-break: keep-all;
+    }
+
+    .partners-title {
+        font-size: 18px;
+        line-height: 1.55;
+        max-width: 15em;
+        margin-bottom: 22px;
+    }
+
+    .reference-band {
+        gap: 10px;
+        max-width: 360px;
+    }
+
+    .reference-band span {
+        font-size: 15px;
+        padding: 14px 16px;
+        flex: 1 1 calc(50% - 10px);
+        text-align: center;
+    }
+
+    .anti-subcontract-banner {
+        font-size: 15px;
+        line-height: 1.65;
+        word-break: keep-all;
+    }
+
+    .promise-title,
+    .kims-service-title,
+    .philosophy-main-title,
+    .section-title,
+    .ceo-title {
+        font-size: 30px;
+        line-height: 1.4;
+        max-width: 11em;
+    }
+
+    .promise-subtitle,
+    .kims-service-subtitle,
+    .section-subtitle,
+    .info-content .intro {
+        font-size: 15px;
+        line-height: 1.72;
+        max-width: 20em;
+        margin-left: auto;
+        margin-right: auto;
+        word-break: keep-all;
+        text-wrap: pretty;
+    }
+
+    #roadmap .section-title {
+        max-width: 10em;
+    }
+
+    #roadmap .section-subtitle {
+        max-width: 17em;
+    }
+
+    .timeline {
+        padding-top: 24px;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        padding-left: 74px;
+        margin-bottom: 30px;
+    }
+
+    .timeline-icon {
+        left: 0;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .timeline-content {
+        padding: 26px 20px;
+        border-radius: 16px;
+    }
+
+    .timeline-content h3 {
+        font-size: 18px;
+        line-height: 1.45;
+        word-break: keep-all;
+        text-wrap: balance;
+        margin-bottom: 12px;
+    }
+
+    .timeline-content p {
+        font-size: 15px;
+        line-height: 1.72;
+        word-break: keep-all;
+        text-wrap: pretty;
+    }
+
+    .media-grid,
+    .gallery-grid,
+    .promise-grid,
+    .kims-service-grid,
+    .philosophy-grid {
+        gap: 18px;
+    }
+
+    .media-card,
+    .promise-card,
+    .philosophy-card,
+    .kims-service-card,
+    .detail-card,
+    .contact-card {
+        border-radius: 16px;
+    }
+
+    .media-text,
+    .detail-card,
+    .contact-card {
+        text-align: left;
+    }
+
+    .media-text h3,
+    .detail-card h3 {
+        font-size: 18px;
+        line-height: 1.45;
+        word-break: keep-all;
+        text-wrap: balance;
+    }
+
+    .media-text p,
+    .detail-card p,
+    .card-desc,
+    .philosophy-desc,
+    .kims-card-desc,
+    .contact-card p,
+    .info-content p,
+    .info-content li,
+    .ceo-desc {
+        font-size: 15px;
+        line-height: 1.78;
+        word-break: keep-all;
+        text-wrap: pretty;
+    }
+
+    .ceo-section {
+        padding: 58px 0;
+    }
+
+    .ceo-container {
+        gap: 34px;
+    }
+
+    .ceo-content {
+        text-align: center;
+    }
+
+    .ceo-label {
+        margin-bottom: 14px;
+    }
+
+    .ceo-title {
+        max-width: 11em;
+        margin-bottom: 24px;
+    }
+
+    .ceo-desc {
+        max-width: 19.5em;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    .ceo-signature {
+        text-align: center;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .ceo-signature strong {
+        font-size: 21px;
+        display: inline-block;
+        margin-top: 4px;
+    }
+
+    .services-banner .service-col h3,
+    .service-col p,
+    .contact-list li,
+    .footer p,
+    .footer-links a,
+    .copyright-text {
+        word-break: keep-all;
+        text-wrap: pretty;
+    }
+
+    .mobile-floating-call {
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
+        right: 16px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+    }
+}
