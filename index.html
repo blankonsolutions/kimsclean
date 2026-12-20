@@ -45,7 +45,13 @@
     <link rel="stylesheet" href="css/style.css?v=20261202">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.kimsclean.com/#organization", "name": "김도영특수청소", "alternateName": "김도영 특수청소", "url": "https://www.kimsclean.com/", "logo": "https://www.kimsclean.com/image/logo.png", "telephone": "+82-1800-1975", "areaServed": {"@type": "Country", "name": "대한민국"}, "sameAs": ["https://blog.naver.com/new_music"], "description": "고독사, 범죄피해 현장정리, 쓰레기집, 화재·침수, 유품정리 등 특수청소 서비스"}</script>
     <style id="featured-broadcast-style">
-        #home.hero {height:auto; min-height:0; padding:110px 0 48px; background-attachment:scroll;}
+        #home.hero {height:auto; min-height:0; padding:110px 0 48px; background:#0a0c10; overflow:hidden; isolation:isolate;}
+        #home.hero::before {
+            content:""; position:absolute; top:0; right:0; height:100%; width:auto; max-width:65%; aspect-ratio:1/1; pointer-events:none; z-index:0;
+            background-image:linear-gradient(90deg,#0a0c10 0%,rgba(10,12,16,.88) 19%,rgba(10,12,16,.50) 52%,rgba(10,12,16,.24) 100%),linear-gradient(180deg,rgba(10,12,16,.38),transparent 28%,transparent 75%,rgba(10,12,16,.56)),url('ceo-field.webp');
+            background-size:100% 100%,100% 100%,cover; background-position:center,center,right center; background-repeat:no-repeat;
+        }
+        #home .hero-content {text-shadow:0 2px 18px rgba(0,0,0,.65);}
         #home .hero-content {padding-top:0;}
         #home .hero-title {font-size:clamp(30px,4.2vw,54px); margin-bottom:22px;}
         #home .hero-badge {margin-bottom:18px;}
@@ -74,6 +80,11 @@
         #media .press-feature .media-text h3 {font-size:clamp(20px,2.4vw,27px);}
         @media(max-width:768px) {
             #home.hero {padding:98px 0 30px;}
+            #home.hero::before {
+                width:100%; max-width:none; aspect-ratio:auto;
+                background-image:linear-gradient(90deg,rgba(10,12,16,.87) 0%,rgba(10,12,16,.72) 48%,rgba(10,12,16,.58) 100%),linear-gradient(180deg,rgba(10,12,16,.45),transparent 26%,transparent 70%,rgba(10,12,16,.5)),url('ceo-field.webp');
+                background-position:center,center,right center;
+            }
             #home .hero-title {font-size:clamp(27px,7.4vw,38px); margin-bottom:18px;}
             .hero-broadcast {padding:15px 10px; margin-bottom:20px;}
             .hero-broadcast-names {flex-direction:column; gap:5px; font-size:clamp(24px,6.5vw,33px);}
@@ -111,9 +122,8 @@
     </header>
 
     <!-- Hero Section -->
-    <!-- 배경 이미지를 쉽게 수정하시려면 아래의 url('...') 부분을 변경해주세요 -->
-    <section class="hero" id="home"
-        style="background-image: linear-gradient(135deg, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.95) 100%), url('https://i.postimg.cc/PJrqtHBv/sodogkaebcheo-bogsabon.jpg');">
+    <!-- 대표 현장 사진 배경: featured-broadcast-style에서 PC·모바일 배치 및 명암 조절 -->
+    <section class="hero" id="home">
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="hero-badge">
