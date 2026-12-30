@@ -251,7 +251,6 @@
                 <a href="#home">HOME</a>
                 <a href="#services">서비스안내</a>
                 <a href="portfolio.html">작업사례</a>
-                <a href="reviews.html">이용후기</a>
                 <a href="#media">방송·언론</a>
                 <a href="#roadmap">작업절차</a>
                 <a href="public.html">공공기관</a>
@@ -299,57 +298,6 @@
             </div>
         </div>
     </section>
-
-    <!-- 이용 후기: 서비스 안내 바로 아래 배치 -->
-    <style>
-        :is(#home-reviews,#home-reviews-bottom){padding:32px 0;background:#15171b;border-top:1px solid #30323a;border-bottom:1px solid #30323a}
-        :is(#home-reviews,#home-reviews-bottom) .review-heading{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
-        :is(#home-reviews,#home-reviews-bottom) h2{font-size:clamp(22px,2.4vw,31px);font-weight:820;color:#f4f4f5;letter-spacing:-.035em;margin:0;line-height:1.35}
-        :is(#home-reviews,#home-reviews-bottom) .review-top-link{display:inline-flex;align-items:center;gap:4px;color:#e7cfaa;font-size:14px;font-weight:700;white-space:nowrap;padding:8px 0}
-        :is(#home-reviews,#home-reviews-bottom) .review-status{display:inline-flex;align-items:center;gap:5px;color:#d9bc8d;font-size:12px;font-weight:650;line-height:1.5;margin-top:9px}
-        :is(#home-reviews,#home-reviews-bottom) .review-status i{font-size:15px;animation:reviewPulse 2.8s ease-in-out infinite}
-        @keyframes reviewPulse{0%,100%{opacity:1}50%{opacity:.55}}
-        :is(#home-reviews,#home-reviews-bottom) .review-overview{display:flex;align-items:center;gap:8px;margin-top:12px;color:#e5e5e7;font-size:14px}
-        :is(#home-reviews,#home-reviews-bottom) [hidden]{display:none!important}
-        :is(#home-reviews,#home-reviews-bottom) .review-overview .ri-star-fill{color:#edc178;font-size:20px}
-        :is(#home-reviews,#home-reviews-bottom) .review-overview strong{color:#fff;font-size:20px;letter-spacing:-.02em}
-        :is(#home-reviews,#home-reviews-bottom) .review-preview-list{margin-top:12px;border-top:1px solid #36383e}
-        :is(#home-reviews,#home-reviews-bottom) .review-entry{padding:17px 0;border-bottom:1px solid #303239}
-        :is(#home-reviews,#home-reviews-bottom) .review-entry:last-child{border-bottom:0;padding-bottom:0}
-        :is(#home-reviews,#home-reviews-bottom) .review-entry-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-        :is(#home-reviews,#home-reviews-bottom) .review-stars{color:#edc178;font-size:18px;letter-spacing:1px;line-height:1.3;white-space:nowrap}
-        :is(#home-reviews,#home-reviews-bottom) .review-person{color:#e7e7e9;font-size:14px;font-weight:700}
-        :is(#home-reviews,#home-reviews-bottom) .review-date{font-size:13px;color:#a9adb5}
-        :is(#home-reviews,#home-reviews-bottom) .review-service{font-size:13px;color:#bfc2c9;margin:0 0 8px}
-        :is(#home-reviews,#home-reviews-bottom) .review-content{font-size:16px;line-height:1.7;color:#ededf0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-        :is(#home-reviews,#home-reviews-bottom) .review-empty-note{font-size:14px;color:#d1d2d6;line-height:1.65;margin:8px 0 0;word-break:keep-all}
-        @media(min-width:769px){:is(#home-reviews,#home-reviews-bottom) .review-preview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}:is(#home-reviews,#home-reviews-bottom) .review-entry{padding:16px 18px 0 0;border-bottom:0;border-right:1px solid #303239;min-width:0}:is(#home-reviews,#home-reviews-bottom) .review-entry:last-child{border-right:0} }
-        @media(max-width:768px){:is(#home-reviews,#home-reviews-bottom){padding:24px 0}:is(#home-reviews,#home-reviews-bottom) h2{font-size:24px}:is(#home-reviews,#home-reviews-bottom) .review-top-link{font-size:13px}:is(#home-reviews,#home-reviews-bottom) .review-content{font-size:15px}:is(#home-reviews,#home-reviews-bottom) .review-entry{padding:15px 0}}
-        @media(prefers-reduced-motion:reduce){:is(#home-reviews,#home-reviews-bottom) .review-status i{animation:none}}
-        #home-reviews-bottom{padding:36px 0;background:#111216}
-        #home-reviews-bottom .review-preview-list{display:block}
-        #home-reviews-bottom .review-entry{border-right:0;border-bottom:1px solid #303239;padding:17px 0}
-        #home-reviews-bottom .review-content{display:block;overflow:visible}
-        #home-reviews-bottom .review-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-        #home-reviews-bottom .review-action{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:#e7cfaa;padding:11px 16px;border:1px solid #8b795a;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none}
-        #home-reviews-bottom .review-action.primary{background:#e8c68f;color:#191a1d;border-color:#e8c68f}
-        @media(max-width:768px){#home-reviews-bottom{padding:28px 0}}
-    </style>
-    <section id="home-reviews" aria-labelledby="homepage-review-title">
-        <div class="container">
-            <div class="review-heading">
-                <h2 id="homepage-review-title">이용 후기</h2>
-                <a id="home-review-all" href="reviews.html#form-title" class="review-top-link">후기 작성 <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
-            </div>
-            <span class="review-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
-            <p id="home-review-empty" class="review-empty-note">이용하신 고객께서는 후기를 남겨주세요.</p>
-            <div id="home-review-overview" class="review-overview" hidden>
-                <i class="ri-star-fill" aria-hidden="true"></i><strong id="home-review-average"></strong><span id="home-review-count"></span>
-            </div>
-            <div id="home-review-preview" class="review-preview-list" hidden></div>
-        </div>
-    </section>
-
 
     <!-- Trust Section -->
     <section class="trust-section" id="public-experience" aria-labelledby="public-experience-title">
@@ -661,68 +609,6 @@
             </div>
         </div>
     </section>
-
-    <!-- 이용 후기: 페이지 마지막 -->
-    <section id="home-reviews-bottom" aria-labelledby="review-bottom-title">
-        <div class="container">
-            <div class="review-heading"><h2 id="review-bottom-title">이용 후기</h2><a href="reviews.html" class="review-top-link">전체보기 <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></div>
-            <span class="review-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
-            <p id="bottom-review-empty" class="review-empty-note">직접 이용하신 고객의 의견을 남겨주세요.</p>
-            <div id="bottom-review-overview" class="review-overview" hidden><i class="ri-star-fill" aria-hidden="true"></i><strong id="bottom-review-average"></strong><span id="bottom-review-count"></span></div>
-            <div id="bottom-review-preview" class="review-preview-list" hidden></div>
-            <div class="review-actions">
-                <button id="bottom-review-more" type="button" class="review-action" style="background:transparent;cursor:pointer" hidden>후기 더 보기</button>
-                <a class="review-action primary" href="reviews.html#form-title">후기 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-            </div>
-        </div>
-    </section>
-    <script>
-        (async function(){
-            const list=document.getElementById('home-review-preview');
-            const make=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;return el;};
-            try{
-                const res=await fetch('review-data.json',{cache:'no-cache'});
-                if(!res.ok)return;
-                const data=await res.json();
-                if(!Array.isArray(data))return;
-                const reviews=data.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
-                if(!reviews.length)return;
-                const average=reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length;
-                document.getElementById('home-review-average').textContent=average.toFixed(1);
-                document.getElementById('home-review-count').textContent='('+reviews.length+'건)';
-                document.getElementById('home-review-overview').hidden=false;
-                document.getElementById('home-review-empty').hidden=true;
-                const allLink=document.getElementById('home-review-all');allLink.href='reviews.html';allLink.textContent='전체보기 ›';
-                const makeEntry=(review)=>{
-                    const entry=make('article','review-entry','');
-                    const meta=make('div','review-entry-top','');
-                    const stars=make('span','review-stars','★'.repeat(review.rating)+'☆'.repeat(5-review.rating));
-                    stars.setAttribute('aria-label','만족도 '+review.rating+'점');
-                    const time=make('time','review-date',review.date.replaceAll('-','.'));time.setAttribute('datetime',review.date);
-                    meta.append(stars,make('span','review-person',review.name||'익명'),time);entry.append(meta);
-                    if(review.service)entry.append(make('p','review-service',review.service));
-                    entry.append(make('p','review-content',review.text));return entry;
-                };
-                for(const review of reviews.slice(0,3))list.append(makeEntry(review));
-                list.hidden=false;
-                const bottomList=document.getElementById('bottom-review-preview');
-                document.getElementById('bottom-review-empty').hidden=true;
-                document.getElementById('bottom-review-count').textContent='('+reviews.length+'건)';
-                document.getElementById('bottom-review-average').textContent=average.toFixed(1);
-                document.getElementById('bottom-review-overview').hidden=false;
-                let shown=0;
-                const more=document.getElementById('bottom-review-more');
-                const renderNext=()=>{
-                    const end=Math.min(shown+10,reviews.length);
-                    for(const review of reviews.slice(shown,end))bottomList.append(makeEntry(review));
-                    shown=end;more.hidden=shown>=reviews.length;
-                };
-                renderNext();
-                bottomList.hidden=false;
-                more.addEventListener('click',renderNext);
-            }catch(error){/* review writing remains available */}
-        })();
-    </script>
 
     <!-- FOOTER -->
     <footer class="footer">
