@@ -23,6 +23,12 @@
     <style>
         .review-page { background:#111318; color:#f3f3f5; padding:128px 0 72px; min-height:80vh; }
         .review-page .container { max-width:1120px; padding:0 22px; }
+        .review-title-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:12px 0; }
+        .review-title-row h1 { margin:0; }
+        .review-check-status { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border:1px solid #655c4b; background:#24231f; color:#d9bc8d; border-radius:7px; font-size:12px; font-weight:700; line-height:1.45; }
+        .review-check-status i { font-size:16px; animation:reviewShield 2.8s ease-in-out infinite; }
+        @keyframes reviewShield { 0%,100%{opacity:1}50%{opacity:.55} }
+        @media(prefers-reduced-motion:reduce){.review-check-status i{animation:none}}
         .review-page h1 { font-size:clamp(34px,4vw,52px); letter-spacing:-.045em; margin:12px 0 12px; line-height:1.2; }
         .review-page h2 { font-size:24px; letter-spacing:-.035em; margin:0 0 20px; }
         .back-link { color:#bfc3ca; font-size:14px; font-weight:600; }
@@ -73,7 +79,7 @@
     <div class="container">
         <div class="review-intro">
             <a class="back-link" href="index.html">← 홈으로</a>
-            <h1>이용 후기</h1>
+            <div class="review-title-row"><h1>이용 후기</h1><span class="review-check-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span></div>
             <p>김도영특수청소를 직접 이용하신 분들의 후기입니다. 작업 과정과 결과에 대한 의견을 남겨주세요.</p>
         </div>
         <div class="review-layout">
@@ -161,4 +167,5 @@
 </script>
 </body>
 </html>
+
 

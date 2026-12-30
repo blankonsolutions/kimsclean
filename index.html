@@ -378,6 +378,69 @@
         </div>
     </section>
 
+    <!-- 이용 후기 -->
+    <style>
+        .home-reviews{padding:58px 0;background:#15171c;border-top:1px solid #33343a;border-bottom:1px solid #33343a}
+        .home-reviews .review-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+        .home-reviews h2{color:#f6f5f1;font-size:clamp(27px,3.4vw,40px);letter-spacing:-.04em;line-height:1.3;margin:0}
+        .home-reviews .review-check-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;color:#d9bc8d;border:1px solid #655c4b;background:#24231f;border-radius:7px;font-size:12px;font-weight:700;line-height:1.45;white-space:normal}
+        .home-reviews .review-check-status i{font-size:16px;animation:homeReviewShield 2.8s ease-in-out infinite}
+        @keyframes homeReviewShield{0%,100%{opacity:1}50%{opacity:.55}}
+        .home-reviews .review-promote{font-size:18px;color:#f1f1f2;font-weight:750;letter-spacing:-.02em;line-height:1.65;margin:0 0 8px;word-break:keep-all}
+        .home-reviews .review-detail{color:#bfc3ca;font-size:15px;line-height:1.7;word-break:keep-all;margin:0 0 22px}
+        .home-reviews .review-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+        .home-reviews .review-preview-grid[hidden]{display:none}
+        .home-reviews .review-preview{min-width:0;border:1px solid #363a43;border-radius:9px;background:#1c1e24;padding:19px;display:block;color:#e6e7eb;text-decoration:none}
+        .home-reviews .review-preview:hover{border-color:#d9bc8d}
+        .home-reviews .review-meta{font-size:13px;color:#b8bac1;line-height:1.5;margin-bottom:7px;overflow-wrap:anywhere}
+        .home-reviews .review-rating{color:#efd2a0;font-size:18px;margin:0 0 9px}
+        .home-reviews .review-text{font-size:15px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+        .home-reviews .review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+        .home-reviews .review-secondary{color:#d9bc8d;font-size:15px;font-weight:700;padding:12px 14px;border:1px solid #55504a;border-radius:8px;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+        .home-reviews .review-secondary:hover{color:#fff;border-color:#d9bc8d}
+        @media(max-width:768px){.home-reviews{padding:37px 0}.home-reviews .review-heading{align-items:flex-start;gap:8px}.home-reviews .review-check-status{font-size:11px}.home-reviews .review-promote{font-size:16px}.home-reviews .review-detail{font-size:14px}.home-reviews .review-preview-grid{grid-template-columns:1fr;gap:10px}.home-reviews .review-actions{display:grid;grid-template-columns:1fr;gap:10px}.home-reviews .review-actions a{width:100%}}
+        @media(prefers-reduced-motion:reduce){.home-reviews .review-check-status i{animation:none}}
+    </style>
+    <section class="home-reviews" id="home-reviews" aria-labelledby="homepage-review-title">
+        <div class="container">
+            <div class="review-heading">
+                <h2 id="homepage-review-title">이용 후기</h2>
+                <span class="review-check-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
+            </div>
+            <p class="review-promote">실제 작업 내용과 고객의 의견을 확인해 보세요.</p>
+            <p class="review-detail">작업을 의뢰하시기 전 실제 현장 사례를 살펴보실 수 있습니다. 고객 후기는 확인 절차를 거친 뒤 공개합니다.</p>
+            <div class="review-preview-grid" id="home-review-preview" hidden></div>
+            <div class="review-actions">
+                <a href="reviews.html" class="portfolio-cta">후기 보기 · 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <a href="portfolio.html" class="review-secondary">실제 작업 사례 보기&nbsp; <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+    <script>
+        (async function(){
+            const grid=document.getElementById('home-review-preview');
+            const make=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;return el;};
+            try{
+                const res=await fetch('review-data.json',{cache:'no-cache'});
+                if(!res.ok)return;
+                const data=await res.json();
+                if(!Array.isArray(data))return;
+                const reviews=data.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+                if(!reviews.length)return;
+                for(const review of reviews){
+                    const item=make('a','review-preview','');
+                    item.href='reviews.html';
+                    const name=(review.name||'익명')+' · '+review.date+(review.service?' · '+review.service:'');
+                    const rating=make('div','review-rating','★'.repeat(review.rating)+'☆'.repeat(5-review.rating));
+                    rating.setAttribute('aria-label','만족도 '+review.rating+'점');
+                    item.append(make('p','review-meta',name),rating,make('p','review-text',review.text));
+                    grid.append(item);
+                }
+                grid.hidden=false;
+            }catch(error){/* the action links remain available */}
+        })();
+    </script>
+
     <!-- 4.html : Trust Promise Section -->
     <div class="trust-promise-section">
         <div class="anti-subcontract-banner">
@@ -614,14 +677,6 @@
         </div>
     </section>
 
-    <!-- 이용 후기 -->
-    <section class="homepage-review-link" aria-labelledby="homepage-review-title" style="background:#111216;border-top:1px solid #303238;padding:42px 0;">
-        <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
-            <div><h2 id="homepage-review-title" style="font-size:clamp(25px,3vw,32px);letter-spacing:-.035em;margin:0 0 8px;color:#fff;">이용 후기</h2><p style="color:#c9cbd1;font-size:15px;line-height:1.7;margin:0;word-break:keep-all;">실제 의뢰하신 고객의 의견을 듣습니다.</p></div>
-            <a href="reviews.html" class="portfolio-cta">후기 보기 · 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-        </div>
-    </section>
-
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-container">
@@ -648,5 +703,6 @@
 </body>
 
 </html>
+
 
 
