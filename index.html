@@ -132,6 +132,13 @@
         #services .service-col p { color:#c5c9d0; font-size:14px; line-height:1.65; opacity:1; word-break:keep-all; }
         .services-cta { display:inline-flex; align-items:center; gap:8px; border-bottom:1px solid #d9bc8d; color:#e7c58c; font-size:15px; font-weight:700; padding:8px 0; margin-top:20px; }
         .services-cta:hover { color:#fff; }
+        .services-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 22px; margin-top:25px; }
+        .services-actions .services-cta { margin-top:0; }
+        .portfolio-cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 19px; min-height:52px; border:1px solid #d9bc8d; color:#f1d5a6; background:#1d2026; border-radius:9px; font-size:16px; font-weight:800; text-decoration:none; transition:background .2s,border-color .2s; }
+        .portfolio-cta i:last-child { margin-left:4px; }
+        .portfolio-cta:hover,.portfolio-cta:focus-visible { background:#303035; border-color:#f1d5a6; color:#fff; }
+        .gallery-portfolio-link { text-align:center; margin-top:24px; }
+        @media (max-width:768px) { .services-actions { display:grid; grid-template-columns:1fr; gap:14px; margin-top:21px; } .services-actions .portfolio-cta { width:100%; } .services-actions .services-cta { justify-self:start; } }
         @media (max-width:1024px) {
            #services .services-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
            #home.hero { min-height:600px; }
@@ -243,7 +250,8 @@
             <nav class="nav-links" id="main-nav" aria-label="주 메뉴">
                 <a href="#home">HOME</a>
                 <a href="#services">서비스안내</a>
-                <a href="#media">현장사진/미디어</a>
+                <a href="portfolio.html">작업사례</a>
+                <a href="#media">방송·언론</a>
                 <a href="#roadmap">작업절차</a>
                 <a href="public.html">공공기관</a>
                 <a href="knowledge.html">기술자료</a>
@@ -288,7 +296,7 @@
                 <article class="service-col"><i class="ri-drop-line" aria-hidden="true"></i><h3>화재·침수 복구</h3><p>그을음과 침수 오염 정리, 폐기물 처리 및 복원 범위 협의</p></article>
                 <article class="service-col"><i class="ri-archive-line" aria-hidden="true"></i><h3>유품정리·생전정리</h3><p>보존 물품 확인, 유품 분류와 정리, 가구·폐기물 처리</p></article>
             </div>
-            <a href="#contact" class="services-cta">현장 상황 상담하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+            <div class="services-actions"><a href="portfolio.html" class="portfolio-cta"><i class="ri-image-2-line" aria-hidden="true"></i> 실제 작업 사례 보기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a><a href="#contact" class="services-cta">현장 상황 상담하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a></div>
         </div>
     </section>
 
@@ -629,23 +637,16 @@
         <div class="container">
             <div class="section-header text-center">
                 <div class="section-label">PORTFOLIO</div>
-                <h2 class="section-title">현장 사진 갤러리</h2>
-                <p class="section-subtitle">현장 작업 기록을 소개합니다. 피해자와 의뢰인의 사생활 보호를 우선합니다.</p>
+                <h2 class="section-title">실제 현장 작업 기록</h2>
+                <p class="section-subtitle">실제 수행한 현장 사진을 공개 가능한 범위에서 소개합니다.</p>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item"><img src="image/gallery/1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 1"><div class="gallery-overlay"><span>현장 작업 기록 1</span></div></div>
                 <div class="gallery-item"><img src="image/gallery/2.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 2"><div class="gallery-overlay"><span>현장 작업 기록 2</span></div></div>
                 <div class="gallery-item"><img src="image/gallery/3.webp" width="756" height="1008" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 3"><div class="gallery-overlay"><span>현장 작업 기록 3</span></div></div>
                 <div class="gallery-item"><img src="image/gallery/4.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 4"><div class="gallery-overlay"><span>현장 작업 기록 4</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/5.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 5"><div class="gallery-overlay"><span>현장 작업 기록 5</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/6.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 6"><div class="gallery-overlay"><span>현장 작업 기록 6</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/7.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 7"><div class="gallery-overlay"><span>현장 작업 기록 7</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/8.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 8"><div class="gallery-overlay"><span>현장 작업 기록 8</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/9.webp" width="811" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 9"><div class="gallery-overlay"><span>현장 작업 기록 9</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/10.webp" width="1440" height="811" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 10"><div class="gallery-overlay"><span>현장 작업 기록 10</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/11.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 11"><div class="gallery-overlay"><span>현장 작업 기록 11</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/12.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 12"><div class="gallery-overlay"><span>현장 작업 기록 12</span></div></div>
             </div>
+            <div class="gallery-portfolio-link"><a class="portfolio-cta" href="portfolio.html">작업 사례 전체 보기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a></div>
         </div>
     </section>
 
@@ -675,6 +676,7 @@
 </body>
 
 </html>
+
 
 
 
