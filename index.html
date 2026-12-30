@@ -22,12 +22,12 @@
             }
         } catch (_) { /* Use responsive layout when storage is unavailable. */ }
     </script>
-    <title>김도영특수청소 | 전국 고독사·범죄피해 현장정리·공공기관 특수청소</title>
-    <meta name="description" content="전국 고독사·범죄피해 현장정리·쓰레기집·화재·침수·유품정리. 하청 없이 대표 직접 출동, 경찰·공공기관 의뢰 경험. 1800-1975.">
+    <title>김도영특수청소 | 전국 고독사·강력범죄 피해현장정리 및 특수청소</title>
+    <meta name="description" content="전국 고독사, 강력범죄 피해현장정리 및 특수청소, 쓰레기집, 화재·침수, 유품정리. 하청 없이 대표 직접 출동, 경찰·공공기관 의뢰 경험. 1800-1975.">
     <!-- Open Graph (KakaoTalk, Facebook Share) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="김도영특수청소 | 위기에서 일상으로">
-    <meta property="og:description" content="전국 고독사·범죄피해 현장정리·쓰레기집·화재·침수·유품정리. 하청 없이 대표 직접 출동, 경찰·공공기관 의뢰 경험. 1800-1975.">
+    <meta property="og:description" content="전국 고독사, 강력범죄 피해현장정리 및 특수청소, 쓰레기집, 화재·침수, 유품정리. 하청 없이 대표 직접 출동, 경찰·공공기관 의뢰 경험. 1800-1975.">
     <meta property="og:image" content="https://www.kimsclean.com/image/share.jpg">
     <meta property="og:image:alt" content="김도영특수청소 전국 출동 상담 1800-1975">
     <meta property="og:url" content="https://www.kimsclean.com/">
@@ -43,7 +43,7 @@
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css?v=20261202">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.kimsclean.com/#organization", "name": "김도영특수청소", "alternateName": "김도영 특수청소", "url": "https://www.kimsclean.com/", "logo": "https://www.kimsclean.com/image/logo.png", "telephone": "+82-1800-1975", "areaServed": {"@type": "Country", "name": "대한민국"}, "sameAs": ["https://blog.naver.com/new_music"], "description": "고독사, 범죄피해 현장정리, 쓰레기집, 화재·침수, 유품정리 등 특수청소 서비스"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.kimsclean.com/#organization", "name": "김도영특수청소", "alternateName": "김도영 특수청소", "url": "https://www.kimsclean.com/", "logo": "https://www.kimsclean.com/image/logo.png", "telephone": "+82-1800-1975", "areaServed": {"@type": "Country", "name": "대한민국"}, "sameAs": ["https://blog.naver.com/new_music"], "description": "고독사, 강력범죄 피해현장정리 및 특수청소, 쓰레기집, 화재·침수, 유품정리 등 특수청소 서비스"}</script>
     <style id="featured-broadcast-style">
         #home.hero {height:auto; min-height:0; padding:110px 0 48px; background:#0a0c10; overflow:hidden; isolation:isolate;}
         #home.hero::before {
@@ -97,8 +97,7 @@
         }
     </style>
     <style id="consultation-refresh">
-        /* Essential content must remain visible without requiring scroll. */
-        .reveal { opacity:1; transform:none; }
+        /* Scroll reveal is enabled by the existing script; content stays visible without JavaScript. */
         .navbar { background:rgba(10,12,16,.97); border-color:#282b32; }
         .navbar .nav-links a { color:#e5e7eb; }
         .navbar .nav-links a:hover,.navbar .nav-links a:focus-visible { color:#e7c58c; }
@@ -195,7 +194,7 @@
             #home.hero { padding:84px 0 36px; }
             #home .hero-content { grid-template-columns:minmax(0,1fr); grid-template-areas:"photo" "heading" "proof" "actions" "assurance"; gap:16px; padding:0 18px; max-width:560px; }
             .hero-photo { width:100%; max-width:none; justify-self:stretch; border-radius:12px; }
-            .hero-photo img { width:100%; height:auto; aspect-ratio:1.65; object-fit:cover; object-position:right top; }
+            .hero-photo img { width:100%; height:auto; aspect-ratio:1 / 1; object-fit:cover; object-position:center 44%; }
             #home .hero-title { font-size:clamp(36px,9.2vw,52px); line-height:1.14; letter-spacing:-.055em; margin:0 0 9px; text-wrap:balance; }
             .hero-promise { font-size:clamp(18px,4.7vw,24px); margin:0 0 10px; line-height:1.45; }
             #home .hero-subtitle { font-size:14px; max-width:none; line-height:1.65; }
@@ -208,6 +207,14 @@
             .hero-media-proof strong { font-size:clamp(18px,4.6vw,23px); line-height:1.4; }
             #home .hero-actions { display:grid; grid-template-columns:1fr; width:100%; max-width:none; }
             #home .hero-assurance { font-size:12px; }
+        }
+        /* Entrance motion leaves the face and police tape in the frame. */
+        @media (prefers-reduced-motion:no-preference) {
+            @keyframes heroEntry { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+            #home .hero-photo { animation:heroEntry .65s ease-out backwards; }
+            #home .hero-heading-group { animation:heroEntry .65s .08s ease-out backwards; }
+            #home .hero-proof { animation:heroEntry .65s .16s ease-out backwards; }
+            #home .hero-actions { animation:heroEntry .65s .24s ease-out backwards; }
         }
     </style>
 </head>
@@ -243,7 +250,7 @@
             <div class="hero-heading-group">
                 <h1 class="hero-title" id="hero-heading">위기에서 <span class="highlight">일상으로</span></h1>
                 <p class="hero-promise">현장 진단부터 공간 회복까지 책임집니다.</p>
-                <p class="hero-subtitle">고독사·범죄피해 현장정리, 쓰레기집, 유품정리, 화재·침수 복구 등 전국 특수청소 전문기업입니다.</p>
+                <p class="hero-subtitle">고독사, 강력범죄 피해현장정리 및 특수청소, 쓰레기집, 유품정리, 화재·침수 복구 등 전국 특수청소 전문기업입니다.</p>
             </div>
             <div class="hero-photo"><img src="ceo-field.webp" alt="김도영특수청소 현장에서 보호장비를 착용한 작업 모습" width="1080" height="1271" fetchpriority="high"></div>
             <div class="hero-proof">
@@ -262,7 +269,7 @@
         <div class="container">
             <div class="service-heading"><h2 id="services-heading">어떤 현장이든, 필요한 공정부터.</h2><p>현장 상황에 맞는 특수청소와 공간 회복 범위를 상담합니다.</p></div>
             <div class="services-row">
-                <article class="service-col"><i class="ri-shield-check-line" aria-hidden="true"></i><h3>고독사·범죄피해 특수청소</h3><p>고독사, 자살, 강력범죄 피해현장정리, 혈흔·오염원 제거 및 탈취·소독</p></article>
+                <article class="service-col"><i class="ri-shield-check-line" aria-hidden="true"></i><h3>고독사·강력범죄 피해현장정리 및 특수청소</h3><p>고독사, 자살, 강력범죄 피해현장정리, 혈흔·오염원 제거 및 탈취·소독</p></article>
                 <article class="service-col"><i class="ri-home-heart-line" aria-hidden="true"></i><h3>쓰레기집·저장강박</h3><p>방치된 생활폐기물 정리, 악취 제거와 주거환경 회복</p></article>
                 <article class="service-col"><i class="ri-drop-line" aria-hidden="true"></i><h3>화재·침수 복구</h3><p>그을음과 침수 오염 정리, 폐기물 처리 및 복원 범위 협의</p></article>
                 <article class="service-col"><i class="ri-archive-line" aria-hidden="true"></i><h3>유품정리·생전정리</h3><p>보존 물품 확인, 유품 분류와 정리, 가구·폐기물 처리</p></article>
@@ -653,4 +660,5 @@
 </body>
 
 </html>
+
 
