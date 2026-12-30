@@ -235,6 +235,20 @@
             #home .hero-actions { animation:heroEntry .65s .24s ease-out backwards; }
         }
     </style>
+    <style id="homepage-scroll-motion">
+        /* Existing reveal classes are superseded by one-shot viewport animations. */
+        html.home-motion-ready .reveal {opacity:1;transform:none;}
+        @media (prefers-reduced-motion:no-preference) {
+            @keyframes homeCardEntry {
+                from {opacity:.25;translate:0 22px;}
+                to {opacity:1;translate:0 0;}
+            }
+            .home-card-enter {animation:homeCardEntry .68s cubic-bezier(.2,.72,.3,1) var(--home-entry-delay,0ms) both;}
+        }
+        @media (prefers-reduced-motion:reduce) {
+            .home-card-enter {animation:none!important;}
+        }
+    </style>
 </head>
 
 <body>
@@ -633,6 +647,41 @@
 
     <!-- Scripts -->
     <script src="js/script.js?v=20261202" defer></script>
+    <script id="homepage-scroll-motion-script">
+        (function(){
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var selectors = [
+                '#services .service-heading', '#services .service-col',
+                '#public-experience .trust-text', '#public-experience .trust-item',
+                '#media .section-header', '#media .media-card',
+                '.trust-promise-section .promise-title', '.trust-promise-section .promise-subtitle', '.trust-promise-section .promise-card',
+                '.philosophy-section .philosophy-card',
+                '.ceo-section .ceo-image', '.ceo-section .ceo-content',
+                '#roadmap .section-header', '#roadmap .timeline-item',
+                '.detail-section .section-header', '.detail-section .detail-card',
+                '#gallery .section-header', '#gallery .gallery-item', '#gallery .gallery-portfolio-link',
+                '#contact .section-header', '#contact .contact-info', '#contact .contact-form-wrapper'
+            ];
+            var items=document.querySelectorAll(selectors.join(','));
+            if(!items.length)return;
+            var observer=new IntersectionObserver(function(entries){
+                var step=0;
+                entries.forEach(function(entry){
+                    if(!entry.isIntersecting)return;
+                    var el=entry.target;
+                    el.style.setProperty('--home-entry-delay',Math.min(step++*65,130)+'ms');
+                    el.classList.add('home-card-enter');
+                    observer.unobserve(el);
+                    el.addEventListener('animationend',function(){
+                        el.classList.remove('home-card-enter');
+                        el.style.removeProperty('--home-entry-delay');
+                    },{once:true});
+                });
+            },{threshold:.01,rootMargin:'0px 0px -5% 0px'});
+            document.documentElement.classList.add('home-motion-ready');
+            items.forEach(function(item){observer.observe(item);});
+        })();
+    </script>
 </body>
 
 </html>
