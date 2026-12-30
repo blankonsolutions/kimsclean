@@ -297,7 +297,6 @@
                 <article class="service-col"><i class="ri-drop-line" aria-hidden="true"></i><h3>화재·침수 복구</h3><p>그을음과 침수 오염 정리, 폐기물 처리 및 복원 범위 협의</p></article>
                 <article class="service-col"><i class="ri-archive-line" aria-hidden="true"></i><h3>유품정리·생전정리</h3><p>보존 물품 확인, 유품 분류와 정리, 가구·폐기물 처리</p></article>
             </div>
-            <div class="services-actions"><a href="portfolio.html" class="portfolio-cta"><i class="ri-image-2-line" aria-hidden="true"></i> 실제 작업 사례 보기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a><a href="#contact" class="services-cta">현장 상황 상담하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a></div>
         </div>
     </section>
 
@@ -308,7 +307,6 @@
                 <div class="trust-text">
                     <h2 id="public-experience-title">지자체 돌봄·복지사업에 특화된<br>공공기관 특수청소</h2>
                     <p>돌봄·복지 부서와 행정복지센터의 주거환경 개선, 경찰의 강력범죄 피해현장정리 등 공공기관 의뢰를 꾸준히 수행해 왔습니다. 기관별 과업 범위 협의부터 견적·작업·결과보고 및 검수까지 대응합니다.</p>
-                    <a class="detail-link" href="public.html">공공기관 담당자 업무 안내 →</a>
                 </div>
                 <div class="trust-features">
                     <div class="trust-item">
@@ -380,6 +378,7 @@
 
     <!-- 이용 후기 -->
     <style>
+        .home-reviews[hidden]{display:none!important}
         .home-reviews{padding:58px 0;background:#15171c;border-top:1px solid #33343a;border-bottom:1px solid #33343a}
         .home-reviews .review-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
         .home-reviews h2{color:#f6f5f1;font-size:clamp(27px,3.4vw,40px);letter-spacing:-.04em;line-height:1.3;margin:0}
@@ -401,19 +400,13 @@
         @media(max-width:768px){.home-reviews{padding:37px 0}.home-reviews .review-heading{align-items:flex-start;gap:8px}.home-reviews .review-check-status{font-size:11px}.home-reviews .review-promote{font-size:16px}.home-reviews .review-detail{font-size:14px}.home-reviews .review-preview-grid{grid-template-columns:1fr;gap:10px}.home-reviews .review-actions{display:grid;grid-template-columns:1fr;gap:10px}.home-reviews .review-actions a{width:100%}}
         @media(prefers-reduced-motion:reduce){.home-reviews .review-check-status i{animation:none}}
     </style>
-    <section class="home-reviews" id="home-reviews" aria-labelledby="homepage-review-title">
+    <section class="home-reviews" id="home-reviews" aria-labelledby="homepage-review-title" hidden>
         <div class="container">
             <div class="review-heading">
-                <h2 id="homepage-review-title">이용 후기</h2>
+                <h2 id="homepage-review-title"><a href="reviews.html" style="color:inherit;">이용 후기</a></h2>
                 <span class="review-check-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
             </div>
-            <p class="review-promote">실제 작업 내용과 고객의 의견을 확인해 보세요.</p>
-            <p class="review-detail">작업을 의뢰하시기 전 실제 현장 사례를 살펴보실 수 있습니다. 고객 후기는 확인 절차를 거친 뒤 공개합니다.</p>
             <div class="review-preview-grid" id="home-review-preview" hidden></div>
-            <div class="review-actions">
-                <a href="reviews.html" class="portfolio-cta">후기 보기 · 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-                <a href="portfolio.html" class="review-secondary">실제 작업 사례 보기&nbsp; <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-            </div>
         </div>
     </section>
     <script>
@@ -437,6 +430,7 @@
                     grid.append(item);
                 }
                 grid.hidden=false;
+                document.getElementById('home-reviews').hidden=false;
             }catch(error){/* the action links remain available */}
         })();
     </script>
@@ -677,6 +671,14 @@
         </div>
     </section>
 
+    <!-- 이용 후기 작성 안내 -->
+    <section class="review-bottom" aria-labelledby="review-bottom-title" style="padding:36px 0;background:#111216;border-top:1px solid #303238;">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+            <div><h2 id="review-bottom-title" style="color:#fff;font-size:clamp(24px,3vw,30px);margin:0 0 7px;letter-spacing:-.035em;">이용 후기</h2><p style="color:#c9cbd1;margin:0;font-size:15px;line-height:1.7;">직접 이용하신 고객의 의견을 남겨주세요.</p></div>
+            <a href="reviews.html#form-title" style="color:#efd2a0;font-size:15px;font-weight:750;display:inline-flex;align-items:center;gap:7px;padding:10px 0;border-bottom:1px solid #bfa580;">후기 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-container">
@@ -703,6 +705,7 @@
 </body>
 
 </html>
+
 
 
 

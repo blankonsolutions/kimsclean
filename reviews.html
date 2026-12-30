@@ -34,7 +34,9 @@
         .back-link { color:#bfc3ca; font-size:14px; font-weight:600; }
         .review-intro { border-bottom:1px solid #34363d; padding-bottom:26px; margin-bottom:32px; }
         .review-intro p { color:#c8cad1; line-height:1.75; font-size:16px; word-break:keep-all; max-width:45rem; }
-        .review-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:36px; align-items:start; }
+        .review-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:36px; align-items:start; max-width:720px; margin:0 auto; }
+        .review-layout.has-reviews { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); max-width:none; }
+        .review-list[hidden] { display:none!important; }
         .review-list { min-width:0; }
         .review-list-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
         #review-count { color:#b9bbc2; font-size:14px; }
@@ -59,7 +61,7 @@
         .review-form button:hover { background:#bb262c; }
         .review-form :focus-visible,.review-page a:focus-visible { outline:2px solid #edce98; outline-offset:3px; }
         .review-footer { color:#bfc2ca; padding-block:30px; }
-        @media (max-width:768px){.review-page{padding:100px 0 45px;}.review-page .container{padding:0 18px;}.review-layout{grid-template-columns:minmax(0,1fr);gap:26px;}.review-form{padding:19px;}.review-intro{margin-bottom:24px;padding-bottom:20px;}.review-page h2{font-size:21px}.review-empty{padding:18px}.review-entry{padding:17px;}}
+        @media (max-width:768px){.review-page{padding:100px 0 45px;}.review-page .container{padding:0 18px;}.review-layout,.review-layout.has-reviews{grid-template-columns:minmax(0,1fr);gap:26px;}.review-form{padding:19px;}.review-intro{margin-bottom:24px;padding-bottom:20px;}.review-page h2{font-size:21px}.review-empty{padding:18px}.review-entry{padding:17px;}}
     </style>
 </head>
 <body>
@@ -80,15 +82,15 @@
         <div class="review-intro">
             <a class="back-link" href="index.html">← 홈으로</a>
             <div class="review-title-row"><h1>이용 후기</h1><span class="review-check-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span></div>
-            <p>김도영특수청소를 직접 이용하신 분들의 후기입니다. 작업 과정과 결과에 대한 의견을 남겨주세요.</p>
+            <p>작업을 의뢰하신 고객께서는 작업 과정과 결과에 대한 의견을 남겨주세요. 후기는 확인 절차를 거쳐 공개합니다.</p>
         </div>
         <div class="review-layout">
-            <section class="review-list" aria-labelledby="reviews-title">
+            <section class="review-list" aria-labelledby="reviews-title" hidden>
                 <div class="review-list-heading"><h2 id="reviews-title">고객 후기</h2><span id="review-count" aria-live="polite"></span></div>
-                <div id="review-list" aria-live="polite"><p class="review-empty">아직 공개된 후기가 없습니다.</p></div>
+                <div id="review-list" aria-live="polite"></div>
             </section>
             <section class="review-form" aria-labelledby="form-title">
-                <h2 id="form-title">후기 작성</h2>
+                <h2 id="form-title" style="scroll-margin-top:120px;">후기 작성</h2>
                 <form method="POST" action="https://formspree.io/f/mzdwywoq">
                     <input type="hidden" name="submission_type" value="홈페이지 이용 후기">
                     <div class="field">
@@ -147,6 +149,8 @@
             const reviews=data.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
             count.textContent=reviews.length+'건';
             if(reviews.length===0)return;
+            list.closest('.review-list').hidden=false;
+            list.closest('.review-layout').classList.add('has-reviews');
             list.replaceChildren();
             for(const review of reviews){
                 const item=make('article','review-entry');
@@ -161,11 +165,14 @@
             }
         } catch(error) {
             count.textContent='';
+            list.closest('.review-list').hidden=false;
+            list.closest('.review-layout').classList.add('has-reviews');
             list.replaceChildren(make('p','review-empty','후기를 불러오는 중 문제가 발생했습니다. 잠시 후 다시 확인해 주세요.'));
         }
     })();
 </script>
 </body>
 </html>
+
 
 
