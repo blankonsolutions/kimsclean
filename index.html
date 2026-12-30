@@ -300,6 +300,57 @@
         </div>
     </section>
 
+    <!-- 이용 후기: 서비스 안내 바로 아래 배치 -->
+    <style>
+        :is(#home-reviews,#home-reviews-bottom){padding:32px 0;background:#15171b;border-top:1px solid #30323a;border-bottom:1px solid #30323a}
+        :is(#home-reviews,#home-reviews-bottom) .review-heading{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+        :is(#home-reviews,#home-reviews-bottom) h2{font-size:clamp(22px,2.4vw,31px);font-weight:820;color:#f4f4f5;letter-spacing:-.035em;margin:0;line-height:1.35}
+        :is(#home-reviews,#home-reviews-bottom) .review-top-link{display:inline-flex;align-items:center;gap:4px;color:#e7cfaa;font-size:14px;font-weight:700;white-space:nowrap;padding:8px 0}
+        :is(#home-reviews,#home-reviews-bottom) .review-status{display:inline-flex;align-items:center;gap:5px;color:#d9bc8d;font-size:12px;font-weight:650;line-height:1.5;margin-top:9px}
+        :is(#home-reviews,#home-reviews-bottom) .review-status i{font-size:15px;animation:reviewPulse 2.8s ease-in-out infinite}
+        @keyframes reviewPulse{0%,100%{opacity:1}50%{opacity:.55}}
+        :is(#home-reviews,#home-reviews-bottom) .review-overview{display:flex;align-items:center;gap:8px;margin-top:12px;color:#e5e5e7;font-size:14px}
+        :is(#home-reviews,#home-reviews-bottom) [hidden]{display:none!important}
+        :is(#home-reviews,#home-reviews-bottom) .review-overview .ri-star-fill{color:#edc178;font-size:20px}
+        :is(#home-reviews,#home-reviews-bottom) .review-overview strong{color:#fff;font-size:20px;letter-spacing:-.02em}
+        :is(#home-reviews,#home-reviews-bottom) .review-preview-list{margin-top:12px;border-top:1px solid #36383e}
+        :is(#home-reviews,#home-reviews-bottom) .review-entry{padding:17px 0;border-bottom:1px solid #303239}
+        :is(#home-reviews,#home-reviews-bottom) .review-entry:last-child{border-bottom:0;padding-bottom:0}
+        :is(#home-reviews,#home-reviews-bottom) .review-entry-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+        :is(#home-reviews,#home-reviews-bottom) .review-stars{color:#edc178;font-size:18px;letter-spacing:1px;line-height:1.3;white-space:nowrap}
+        :is(#home-reviews,#home-reviews-bottom) .review-person{color:#e7e7e9;font-size:14px;font-weight:700}
+        :is(#home-reviews,#home-reviews-bottom) .review-date{font-size:13px;color:#a9adb5}
+        :is(#home-reviews,#home-reviews-bottom) .review-service{font-size:13px;color:#bfc2c9;margin:0 0 8px}
+        :is(#home-reviews,#home-reviews-bottom) .review-content{font-size:16px;line-height:1.7;color:#ededf0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+        :is(#home-reviews,#home-reviews-bottom) .review-empty-note{font-size:14px;color:#d1d2d6;line-height:1.65;margin:8px 0 0;word-break:keep-all}
+        @media(min-width:769px){:is(#home-reviews,#home-reviews-bottom) .review-preview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}:is(#home-reviews,#home-reviews-bottom) .review-entry{padding:16px 18px 0 0;border-bottom:0;border-right:1px solid #303239;min-width:0}:is(#home-reviews,#home-reviews-bottom) .review-entry:last-child{border-right:0} }
+        @media(max-width:768px){:is(#home-reviews,#home-reviews-bottom){padding:24px 0}:is(#home-reviews,#home-reviews-bottom) h2{font-size:24px}:is(#home-reviews,#home-reviews-bottom) .review-top-link{font-size:13px}:is(#home-reviews,#home-reviews-bottom) .review-content{font-size:15px}:is(#home-reviews,#home-reviews-bottom) .review-entry{padding:15px 0}}
+        @media(prefers-reduced-motion:reduce){:is(#home-reviews,#home-reviews-bottom) .review-status i{animation:none}}
+        #home-reviews-bottom{padding:36px 0;background:#111216}
+        #home-reviews-bottom .review-preview-list{display:block}
+        #home-reviews-bottom .review-entry{border-right:0;border-bottom:1px solid #303239;padding:17px 0}
+        #home-reviews-bottom .review-content{display:block;overflow:visible}
+        #home-reviews-bottom .review-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+        #home-reviews-bottom .review-action{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:#e7cfaa;padding:11px 16px;border:1px solid #8b795a;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none}
+        #home-reviews-bottom .review-action.primary{background:#e8c68f;color:#191a1d;border-color:#e8c68f}
+        @media(max-width:768px){#home-reviews-bottom{padding:28px 0}}
+    </style>
+    <section id="home-reviews" aria-labelledby="homepage-review-title">
+        <div class="container">
+            <div class="review-heading">
+                <h2 id="homepage-review-title">이용 후기</h2>
+                <a id="home-review-all" href="reviews.html#form-title" class="review-top-link">후기 작성 <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+            </div>
+            <span class="review-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
+            <p id="home-review-empty" class="review-empty-note">이용하신 고객께서는 후기를 남겨주세요.</p>
+            <div id="home-review-overview" class="review-overview" hidden>
+                <i class="ri-star-fill" aria-hidden="true"></i><strong id="home-review-average"></strong><span id="home-review-count"></span>
+            </div>
+            <div id="home-review-preview" class="review-preview-list" hidden></div>
+        </div>
+    </section>
+
+
     <!-- Trust Section -->
     <section class="trust-section" id="public-experience" aria-labelledby="public-experience-title">
         <div class="container">
@@ -376,65 +427,6 @@
         </div>
     </section>
 
-    <!-- 이용 후기 -->
-    <style>
-        .home-reviews[hidden]{display:none!important}
-        .home-reviews{padding:58px 0;background:#15171c;border-top:1px solid #33343a;border-bottom:1px solid #33343a}
-        .home-reviews .review-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-        .home-reviews h2{color:#f6f5f1;font-size:clamp(27px,3.4vw,40px);letter-spacing:-.04em;line-height:1.3;margin:0}
-        .home-reviews .review-check-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;color:#d9bc8d;border:1px solid #655c4b;background:#24231f;border-radius:7px;font-size:12px;font-weight:700;line-height:1.45;white-space:normal}
-        .home-reviews .review-check-status i{font-size:16px;animation:homeReviewShield 2.8s ease-in-out infinite}
-        @keyframes homeReviewShield{0%,100%{opacity:1}50%{opacity:.55}}
-        .home-reviews .review-promote{font-size:18px;color:#f1f1f2;font-weight:750;letter-spacing:-.02em;line-height:1.65;margin:0 0 8px;word-break:keep-all}
-        .home-reviews .review-detail{color:#bfc3ca;font-size:15px;line-height:1.7;word-break:keep-all;margin:0 0 22px}
-        .home-reviews .review-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
-        .home-reviews .review-preview-grid[hidden]{display:none}
-        .home-reviews .review-preview{min-width:0;border:1px solid #363a43;border-radius:9px;background:#1c1e24;padding:19px;display:block;color:#e6e7eb;text-decoration:none}
-        .home-reviews .review-preview:hover{border-color:#d9bc8d}
-        .home-reviews .review-meta{font-size:13px;color:#b8bac1;line-height:1.5;margin-bottom:7px;overflow-wrap:anywhere}
-        .home-reviews .review-rating{color:#efd2a0;font-size:18px;margin:0 0 9px}
-        .home-reviews .review-text{font-size:15px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
-        .home-reviews .review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-        .home-reviews .review-secondary{color:#d9bc8d;font-size:15px;font-weight:700;padding:12px 14px;border:1px solid #55504a;border-radius:8px;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
-        .home-reviews .review-secondary:hover{color:#fff;border-color:#d9bc8d}
-        @media(max-width:768px){.home-reviews{padding:37px 0}.home-reviews .review-heading{align-items:flex-start;gap:8px}.home-reviews .review-check-status{font-size:11px}.home-reviews .review-promote{font-size:16px}.home-reviews .review-detail{font-size:14px}.home-reviews .review-preview-grid{grid-template-columns:1fr;gap:10px}.home-reviews .review-actions{display:grid;grid-template-columns:1fr;gap:10px}.home-reviews .review-actions a{width:100%}}
-        @media(prefers-reduced-motion:reduce){.home-reviews .review-check-status i{animation:none}}
-    </style>
-    <section class="home-reviews" id="home-reviews" aria-labelledby="homepage-review-title" hidden>
-        <div class="container">
-            <div class="review-heading">
-                <h2 id="homepage-review-title"><a href="reviews.html" style="color:inherit;">이용 후기</a></h2>
-                <span class="review-check-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
-            </div>
-            <div class="review-preview-grid" id="home-review-preview" hidden></div>
-        </div>
-    </section>
-    <script>
-        (async function(){
-            const grid=document.getElementById('home-review-preview');
-            const make=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;return el;};
-            try{
-                const res=await fetch('review-data.json',{cache:'no-cache'});
-                if(!res.ok)return;
-                const data=await res.json();
-                if(!Array.isArray(data))return;
-                const reviews=data.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
-                if(!reviews.length)return;
-                for(const review of reviews){
-                    const item=make('a','review-preview','');
-                    item.href='reviews.html';
-                    const name=(review.name||'익명')+' · '+review.date+(review.service?' · '+review.service:'');
-                    const rating=make('div','review-rating','★'.repeat(review.rating)+'☆'.repeat(5-review.rating));
-                    rating.setAttribute('aria-label','만족도 '+review.rating+'점');
-                    item.append(make('p','review-meta',name),rating,make('p','review-text',review.text));
-                    grid.append(item);
-                }
-                grid.hidden=false;
-                document.getElementById('home-reviews').hidden=false;
-            }catch(error){/* the action links remain available */}
-        })();
-    </script>
-
     <!-- 4.html : Trust Promise Section -->
     <div class="trust-promise-section">
         <div class="anti-subcontract-banner">
@@ -482,6 +474,47 @@
         </div>
     </div>
 
+    <!-- 대표 인사말 -->
+    <style>
+        .ceo-section { background: #111216; padding: 84px 0; }
+        .ceo-section .ceo-container { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(36px, 6vw, 85px); max-width: 1100px; align-items: center; }
+        .ceo-section .ceo-image-wrapper { width: 100%; max-width: 300px; }
+        .ceo-section .ceo-image img { width: 100%; height: auto; border-radius: 8px; box-shadow: none; display: block; }
+        .ceo-section .ceo-content { text-align: left; }
+        .ceo-section .ceo-title { font-size: clamp(26px, 3vw, 34px); margin: 0 0 24px; max-width: none; letter-spacing: -.035em; }
+        .ceo-section .ceo-desc { color: #d3d4d7; font-size: 16px; line-height: 1.9; margin: 0 0 17px; max-width: none; text-align: left; word-break: keep-all; overflow-wrap: break-word; }
+        .ceo-section .ceo-signature { text-align: left; margin-top: 25px; padding-top: 20px; font-size: 15px; color: #c5c6ca; }
+        .ceo-section .ceo-signature strong { color: #fff; font-size: 19px; margin-left: 6px; }
+        @media (max-width: 768px) {
+            .ceo-section { padding: 52px 0; }
+            .ceo-section .ceo-container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+            .ceo-section .ceo-content { order: -1; }
+            .ceo-section .ceo-title { margin-bottom: 20px; }
+            .ceo-section .ceo-desc { font-size: 15px; line-height: 1.85; }
+            .ceo-section .ceo-image-wrapper { display: inline-block; max-width: 220px; }
+        }
+    </style>
+    <section class="ceo-section">
+        <div class="container ceo-container">
+            <div class="ceo-image">
+                <div class="ceo-image-wrapper">
+                    <img loading="lazy" decoding="async" src="ceo-award.webp" width="1229" height="1536" onerror="this.closest('.ceo-image').hidden=true; this.closest('.ceo-container').style.gridTemplateColumns='minmax(0,1fr)'" alt="제79주년 경찰의 날 광주광역시경찰청장 감사장과 김도영 대표">
+                </div>
+            </div>
+            <div class="ceo-content">
+                <h2 class="ceo-title">대표 인사말</h2>
+                <p class="ceo-desc">안녕하십니까. 김도영특수청소 대표 김도영입니다.</p>
+                <p class="ceo-desc">저희는 경찰의 강력범죄 피해현장정리 업무와 더불어 지자체 돌봄·복지 부서, 행정복지센터의 주거환경 개선 사업을 꾸준히 수행해 왔습니다.</p>
+                <p class="ceo-desc">특수청소는 현장마다 오염의 원인과 정도, 건축물의 상태가 다르기 때문에 일률적인 방법으로 작업할 수 없습니다.</p>
+                <p class="ceo-desc">현장에 필요한 공정을 판단하고, 작업 범위와 비용에 대해 충분히 설명드리는 것을 기본으로 삼고 있습니다.</p>
+                <p class="ceo-desc">그동안 쌓아온 현장 경험을 바탕으로 맡은 업무에 책임을 다하겠습니다.</p>
+                <div class="ceo-signature">
+                    김도영특수청소 대표 <strong>김도영</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Business Roadmap Section -->
     <section class="roadmap-section" id="roadmap">
         <div class="container">
@@ -517,6 +550,24 @@
     </section>
 
     <section class="detail-section" aria-labelledby="expertise-title"><div class="container"><div class="section-header text-center"><div class="section-label">EXPERTISE</div><h2 class="section-title" id="expertise-title">현장 진단과 공공기관 업무 대응</h2></div><div class="detail-grid"><a class="detail-card" href="public.html"><h3>지자체·공공기관 업무 안내</h3><p>돌봄·복지사업, 경찰 피해자 지원, 과업 범위·견적 협의와 결과보고·검수</p><span class="detail-link">자세히 보기 →</span></a><a class="detail-card" href="knowledge.html"><h3>특수청소 기술자료</h3><p>특수청소의 진단 기준, 오염원 제거와 탈취·소독, 비용 산정 기준</p><span class="detail-link">자세히 보기 →</span></a></div></div></section>
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-label">PORTFOLIO</div>
+                <h2 class="section-title">실제 현장 작업 기록</h2>
+                <p class="section-subtitle">실제 수행한 현장 사진을 공개 가능한 범위에서 소개합니다.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="image/gallery/1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 1"><div class="gallery-overlay"><span>현장 작업 기록 1</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/2.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 2"><div class="gallery-overlay"><span>현장 작업 기록 2</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/3.webp" width="756" height="1008" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 3"><div class="gallery-overlay"><span>현장 작업 기록 3</span></div></div>
+                <div class="gallery-item"><img src="image/gallery/4.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 4"><div class="gallery-overlay"><span>현장 작업 기록 4</span></div></div>
+            </div>
+            <div class="gallery-portfolio-link"><a class="portfolio-cta" href="portfolio.html">작업 사례 전체 보기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a></div>
+        </div>
+    </section>
+
     <!-- Contact Form Section -->
     <section class="contact-section" id="contact">
         <div class="container">
@@ -611,73 +662,67 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <!-- 대표 인사말 -->
-    <style>
-        .ceo-section { background: #111216; padding: 84px 0; }
-        .ceo-section .ceo-container { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(36px, 6vw, 85px); max-width: 1100px; align-items: center; }
-        .ceo-section .ceo-image-wrapper { width: 100%; max-width: 300px; }
-        .ceo-section .ceo-image img { width: 100%; height: auto; border-radius: 8px; box-shadow: none; display: block; }
-        .ceo-section .ceo-content { text-align: left; }
-        .ceo-section .ceo-title { font-size: clamp(26px, 3vw, 34px); margin: 0 0 24px; max-width: none; letter-spacing: -.035em; }
-        .ceo-section .ceo-desc { color: #d3d4d7; font-size: 16px; line-height: 1.9; margin: 0 0 17px; max-width: none; text-align: left; word-break: keep-all; overflow-wrap: break-word; }
-        .ceo-section .ceo-signature { text-align: left; margin-top: 25px; padding-top: 20px; font-size: 15px; color: #c5c6ca; }
-        .ceo-section .ceo-signature strong { color: #fff; font-size: 19px; margin-left: 6px; }
-        @media (max-width: 768px) {
-            .ceo-section { padding: 52px 0; }
-            .ceo-section .ceo-container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-            .ceo-section .ceo-content { order: -1; }
-            .ceo-section .ceo-title { margin-bottom: 20px; }
-            .ceo-section .ceo-desc { font-size: 15px; line-height: 1.85; }
-            .ceo-section .ceo-image-wrapper { display: inline-block; max-width: 220px; }
-        }
-    </style>
-    <section class="ceo-section">
-        <div class="container ceo-container">
-            <div class="ceo-image">
-                <div class="ceo-image-wrapper">
-                    <img loading="lazy" decoding="async" src="ceo-award.webp" width="1229" height="1536" onerror="this.closest('.ceo-image').hidden=true; this.closest('.ceo-container').style.gridTemplateColumns='minmax(0,1fr)'" alt="제79주년 경찰의 날 광주광역시경찰청장 감사장과 김도영 대표">
-                </div>
-            </div>
-            <div class="ceo-content">
-                <h2 class="ceo-title">대표 인사말</h2>
-                <p class="ceo-desc">안녕하십니까. 김도영특수청소 대표 김도영입니다.</p>
-                <p class="ceo-desc">저희는 경찰의 강력범죄 피해현장정리 업무와 더불어 지자체 돌봄·복지 부서, 행정복지센터의 주거환경 개선 사업을 꾸준히 수행해 왔습니다.</p>
-                <p class="ceo-desc">특수청소는 현장마다 오염의 원인과 정도, 건축물의 상태가 다르기 때문에 일률적인 방법으로 작업할 수 없습니다.</p>
-                <p class="ceo-desc">현장에 필요한 공정을 판단하고, 작업 범위와 비용에 대해 충분히 설명드리는 것을 기본으로 삼고 있습니다.</p>
-                <p class="ceo-desc">그동안 쌓아온 현장 경험을 바탕으로 맡은 업무에 책임을 다하겠습니다.</p>
-                <div class="ceo-signature">
-                    김도영특수청소 대표 <strong>김도영</strong>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="gallery-section" id="gallery">
+    <!-- 이용 후기: 페이지 마지막 -->
+    <section id="home-reviews-bottom" aria-labelledby="review-bottom-title">
         <div class="container">
-            <div class="section-header text-center">
-                <div class="section-label">PORTFOLIO</div>
-                <h2 class="section-title">실제 현장 작업 기록</h2>
-                <p class="section-subtitle">실제 수행한 현장 사진을 공개 가능한 범위에서 소개합니다.</p>
+            <div class="review-heading"><h2 id="review-bottom-title">이용 후기</h2><a href="reviews.html" class="review-top-link">전체보기 <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a></div>
+            <span class="review-status"><i class="ri-shield-check-line" aria-hidden="true"></i> 허위·광고성 후기 검토 후 공개</span>
+            <p id="bottom-review-empty" class="review-empty-note">직접 이용하신 고객의 의견을 남겨주세요.</p>
+            <div id="bottom-review-overview" class="review-overview" hidden><i class="ri-star-fill" aria-hidden="true"></i><strong id="bottom-review-average"></strong><span id="bottom-review-count"></span></div>
+            <div id="bottom-review-preview" class="review-preview-list" hidden></div>
+            <div class="review-actions">
+                <button id="bottom-review-more" type="button" class="review-action" style="background:transparent;cursor:pointer" hidden>후기 더 보기</button>
+                <a class="review-action primary" href="reviews.html#form-title">후기 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
             </div>
-            <div class="gallery-grid">
-                <div class="gallery-item"><img src="image/gallery/1.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 1"><div class="gallery-overlay"><span>현장 작업 기록 1</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/2.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 2"><div class="gallery-overlay"><span>현장 작업 기록 2</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/3.webp" width="756" height="1008" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 3"><div class="gallery-overlay"><span>현장 작업 기록 3</span></div></div>
-                <div class="gallery-item"><img src="image/gallery/4.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="김도영특수청소 현장 작업 기록 4"><div class="gallery-overlay"><span>현장 작업 기록 4</span></div></div>
-            </div>
-            <div class="gallery-portfolio-link"><a class="portfolio-cta" href="portfolio.html">작업 사례 전체 보기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a></div>
         </div>
     </section>
-
-    <!-- 이용 후기 작성 안내 -->
-    <section class="review-bottom" aria-labelledby="review-bottom-title" style="padding:36px 0;background:#111216;border-top:1px solid #303238;">
-        <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-            <div><h2 id="review-bottom-title" style="color:#fff;font-size:clamp(24px,3vw,30px);margin:0 0 7px;letter-spacing:-.035em;">이용 후기</h2><p style="color:#c9cbd1;margin:0;font-size:15px;line-height:1.7;">직접 이용하신 고객의 의견을 남겨주세요.</p></div>
-            <a href="reviews.html#form-title" style="color:#efd2a0;font-size:15px;font-weight:750;display:inline-flex;align-items:center;gap:7px;padding:10px 0;border-bottom:1px solid #bfa580;">후기 작성하기 <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-        </div>
-    </section>
+    <script>
+        (async function(){
+            const list=document.getElementById('home-review-preview');
+            const make=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;return el;};
+            try{
+                const res=await fetch('review-data.json',{cache:'no-cache'});
+                if(!res.ok)return;
+                const data=await res.json();
+                if(!Array.isArray(data))return;
+                const reviews=data.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
+                if(!reviews.length)return;
+                const average=reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length;
+                document.getElementById('home-review-average').textContent=average.toFixed(1);
+                document.getElementById('home-review-count').textContent='('+reviews.length+'건)';
+                document.getElementById('home-review-overview').hidden=false;
+                document.getElementById('home-review-empty').hidden=true;
+                const allLink=document.getElementById('home-review-all');allLink.href='reviews.html';allLink.textContent='전체보기 ›';
+                const makeEntry=(review)=>{
+                    const entry=make('article','review-entry','');
+                    const meta=make('div','review-entry-top','');
+                    const stars=make('span','review-stars','★'.repeat(review.rating)+'☆'.repeat(5-review.rating));
+                    stars.setAttribute('aria-label','만족도 '+review.rating+'점');
+                    const time=make('time','review-date',review.date.replaceAll('-','.'));time.setAttribute('datetime',review.date);
+                    meta.append(stars,make('span','review-person',review.name||'익명'),time);entry.append(meta);
+                    if(review.service)entry.append(make('p','review-service',review.service));
+                    entry.append(make('p','review-content',review.text));return entry;
+                };
+                for(const review of reviews.slice(0,3))list.append(makeEntry(review));
+                list.hidden=false;
+                const bottomList=document.getElementById('bottom-review-preview');
+                document.getElementById('bottom-review-empty').hidden=true;
+                document.getElementById('bottom-review-count').textContent='('+reviews.length+'건)';
+                document.getElementById('bottom-review-average').textContent=average.toFixed(1);
+                document.getElementById('bottom-review-overview').hidden=false;
+                let shown=0;
+                const more=document.getElementById('bottom-review-more');
+                const renderNext=()=>{
+                    const end=Math.min(shown+10,reviews.length);
+                    for(const review of reviews.slice(shown,end))bottomList.append(makeEntry(review));
+                    shown=end;more.hidden=shown>=reviews.length;
+                };
+                renderNext();
+                bottomList.hidden=false;
+                more.addEventListener('click',renderNext);
+            }catch(error){/* review writing remains available */}
+        })();
+    </script>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -705,6 +750,7 @@
 </body>
 
 </html>
+
 
 
 
