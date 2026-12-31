@@ -249,7 +249,36 @@
             .home-card-enter {animation:none!important;}
         }
     </style>
-</head>
+<style>
+#services a.service-col{display:flex;flex-direction:column;align-items:flex-start;color:white;text-decoration:none;transition:border-color .2s,background .2s}
+#services a.service-col:hover,#services a.service-col:focus-visible{border-color:#e3bc80;background:#25262b}
+#services .service-col h3{font-size:clamp(17px,1.3vw,20px);line-height:1.45}
+#services .service-col p{text-align:left;margin:0}
+#services .service-col .open-guide{margin-top:auto;padding-top:15px;font-size:14px;color:#e9cd9c;font-weight:650}
+.k-links{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:20px 0 0}
+.k-links a,.k-more{color:#f2d29d;font-size:16px;font-weight:700;line-height:1.6;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#977c52;padding:8px 0}
+.k-links a:hover,.k-more:hover{color:#fff}
+.k-guide{background:#101216;color:#f9f8f6;word-break:keep-all;overflow-wrap:anywhere}
+.k-guide .info-content{max-width:870px}
+.k-guide .info-content h1{letter-spacing:-.045em;margin:20px 0}
+.k-guide .info-content h2{letter-spacing:-.035em;line-height:1.45}
+.k-guide .info-content p{line-height:1.9;color:#d3d6dc;font-size:17px;margin:0}
+.k-guide .info-content .intro{font-size:20px;line-height:1.7;color:#f6ead7;margin:0 0 30px}
+.k-guide .info-content section{border-top:1px solid #38393d;padding:30px 0}
+.k-guide .info-content section h2{color:#efd1a1}
+.k-guide .info-content .k-contact{padding:24px;border:1px solid #554833;border-radius:12px;background:#191a1f}
+.k-contact .k-links{margin:0}
+.k-contact a:first-child{padding:11px 17px;border-radius:7px;background:#c92e34;color:white;text-decoration:none}
+.k-guide .k-crumb{font-size:15px;color:#c9cbd0}
+.k-guide .k-crumb a{color:#edcd98}
+.k-guide details{padding:16px 0;border-top:1px solid #38393d}
+.k-guide summary{cursor:pointer;font-weight:700;font-size:18px}
+.k-guide details p{padding-top:10px}
+#contact input[type=tel]{width:100%;border:1px solid #444;background:#1a1a1a;color:#fff;font:inherit;font-size:16px;padding:15px;border-radius:8px}
+#contact input[type=tel]:focus{border-color:#edcd98}
+section[id],.ceo-section[id]{scroll-margin-top:100px}
+@media(max-width:768px){.k-guide .info-content p{font-size:16px}.k-guide .info-content .intro{font-size:18px}.k-guide .info-content h2{font-size:22px}.k-guide .info-content .k-contact{padding:16px}.k-guide .k-contact .k-links{gap:14px;flex-direction:column;align-items:stretch;text-align:center}.k-guide .info-content{padding-bottom:36px}#services .service-col h3{font-size:16px}.k-links{gap:7px 16px}.nav-links.active{max-height:calc(100dvh - 65px);overflow-y:auto}}
+</style></head>
 
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -262,7 +291,7 @@
         <div class="nav-container">
             <a href="#home" class="logo">김도영 <span>특수청소</span></a>
             <nav class="nav-links" id="main-nav" aria-label="주 메뉴">
-                <a href="#home">HOME</a>
+                <a href="cost.html">견적기준</a>
                 <a href="#services">서비스안내</a>
                 <a href="portfolio.html">작업사례</a>
                 <a href="#media">방송·언론</a>
@@ -284,7 +313,7 @@
                 <p class="hero-kicker">지자체·공공기관 특수청소 전문</p>
                 <h1 class="hero-title" id="hero-heading">위기에서 <span class="highlight">일상으로</span></h1>
                 <p class="hero-promise">현장 진단부터 공간 회복까지 책임집니다.</p>
-                <p class="hero-public-intro">지자체 돌봄·복지 부서, 행정복지센터 및 경찰 등 공공기관 의뢰를 주력으로 수행합니다.</p>
+                <p class="hero-public-intro">지자체 돌봄·복지 부서와 경찰의 의뢰부터 개인 가정의 부분 청소까지 상담합니다.</p>
                 <p class="hero-subtitle">고독사, 강력범죄 피해현장정리 및 특수청소, 쓰레기집, 유품정리, 화재·침수 복구까지 전국 대응합니다.</p>
             </div>
             <div class="hero-photo"><img src="ceo-field.webp" alt="김도영특수청소 현장에서 보호장비를 착용한 작업 모습" width="1080" height="1271" fetchpriority="high"></div>
@@ -305,11 +334,14 @@
         <div class="container">
             <div class="service-heading"><h2 id="services-heading">공공 복지사업부터 개인 의뢰까지.</h2><p>돌봄·복지 부서의 주거환경 개선 사업과 개인 의뢰 등 현장 특성에 맞춰 작업 공정을 계획합니다.</p></div>
             <div class="services-row">
-                <article class="service-col"><i class="ri-shield-check-line" aria-hidden="true"></i><h3>고독사·강력범죄 피해현장정리 및 특수청소</h3><p>고독사, 자살, 강력범죄 피해현장정리, 혈흔·오염원 제거 및 탈취·소독</p></article>
-                <article class="service-col"><i class="ri-home-heart-line" aria-hidden="true"></i><h3>쓰레기집·저장강박</h3><p>방치된 생활폐기물 정리, 악취 제거와 주거환경 회복</p></article>
-                <article class="service-col"><i class="ri-drop-line" aria-hidden="true"></i><h3>화재·침수 복구</h3><p>그을음과 침수 오염 정리, 폐기물 처리 및 복원 범위 협의</p></article>
-                <article class="service-col"><i class="ri-archive-line" aria-hidden="true"></i><h3>유품정리·생전정리</h3><p>보존 물품 확인, 유품 분류와 정리, 가구·폐기물 처리</p></article>
-            </div>
+                <a class="service-col" href="lonely.html"><i class="ri-home-4-line" aria-hidden="true"></i><h3>고독사 특수청소</h3><p>집을 비워야 하는지, 물건을 남겨야 하는지부터 여쭙습니다.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="crime.html"><i class="ri-shield-check-line" aria-hidden="true"></i><h3>강력범죄 피해현장정리 및 특수청소</h3><p>현장 인계 여부와 작업할 수 있는 구역을 확인합니다.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="stains.html"><i class="ri-drop-line" aria-hidden="true"></i><h3>혈흔·체액 오염 제거</h3><p>오염된 위치와 바닥재, 가구 상태를 함께 봅니다.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="clutter.html"><i class="ri-home-heart-line" aria-hidden="true"></i><h3>쓰레기집·저장강박 주거환경 개선</h3><p>계속 거주할 집이라면 남길 살림부터 정합니다.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="belongings.html"><i class="ri-archive-line" aria-hidden="true"></i><h3>유품정리·생전정리</h3><p>보관할 물건과 결정을 미룰 물건을 구분합니다.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="damage.html"><i class="ri-building-line" aria-hidden="true"></i><h3>화재·침수 복구</h3><p>청소와 반출, 교체 공사를 나눠 견적을 살펴보세요.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="vehicle.html"><i class="ri-car-line" aria-hidden="true"></i><h3>차량 특수청소</h3><p>좌석, 바닥, 트렁크 중 어느 곳인지 알려주세요.</p><span class="open-guide">자세히 보기 →</span></a>
+<a class="service-col" href="disinfection.html"><i class="ri-shield-cross-line" aria-hidden="true"></i><h3>방역·소독</h3><p>시설 정기 소독과 오염 현장 소독을 구분해 상담합니다.</p><span class="open-guide">자세히 보기 →</span></a></div><div class="k-links"><a href="cost.html">특수청소 비용과 견적 기준 →</a></div>
         </div>
     </section>
 
@@ -391,9 +423,7 @@
 
     <!-- 4.html : Trust Promise Section -->
     <div class="trust-promise-section">
-        <div class="anti-subcontract-banner">
-            대표가 직접 현장에 출동하고, 작업 범위와 책임을 명확하게 안내합니다.
-        </div>
+        
         <div class="promise-header">
             <div class="promise-title">현장 회복을 위한 3가지 원칙</div>
             <div class="promise-subtitle">김도영특수청소의 업무 수행 기준입니다.</div>
@@ -456,7 +486,7 @@
             .ceo-section .ceo-image-wrapper { display: inline-block; max-width: 220px; }
         }
     </style>
-    <section class="ceo-section">
+    <section class="ceo-section" id="about">
         <div class="container ceo-container">
             <div class="ceo-image">
                 <div class="ceo-image-wrapper">
@@ -577,44 +607,18 @@
                 <div class="contact-form-wrapper">
                     <form class="inquiry-form" action="https://formspree.io/f/mzdwywoq" method="POST">
                         <div class="form-group">
-                            <label>이름/상호명 <span class="required">*</span></label>
-                            <input type="text" name="name" placeholder="이름 또는 상호명을 입력해주세요" required>
+                            <label for="callback">연락처 <span class="required">*</span></label>
+<input type="tel" id="callback" autocomplete="tel" name="phone" maxlength="16" required placeholder="연락받으실 전화번호" pattern="0[0-9]{1,2}[ \x2d]?[0-9]{3,4}[ \x2d]?[0-9]{4}" title="지역번호 또는 010을 포함해 입력해 주세요">
+</div><div class="form-group"><label for="client">이름 또는 기관명 (선택)</label><input type="text" name="name" id="client" maxlength="60"></div>
+<div class="form-group"><label for="service">서비스 선택 <span class="required">*</span></label><select id="service" name="service" required><option value="">문의하실 서비스를 선택해 주세요</option><option value="고독사 특수청소">고독사 특수청소</option><option value="강력범죄 피해현장정리 및 특수청소">강력범죄 피해현장정리 및 특수청소</option><option value="혈흔·체액 오염 제거">혈흔·체액 오염 제거</option><option value="쓰레기집·저장강박 주거환경 개선">쓰레기집·저장강박 주거환경 개선</option><option value="유품정리·생전정리">유품정리·생전정리</option><option value="화재·침수 복구">화재·침수 복구</option><option value="차량 특수청소">차량 특수청소</option><option value="방역·소독">방역·소독</option><option value="지자체·공공기관 의뢰">지자체·공공기관 의뢰</option><option value="기타 문의">기타 문의</option></select>
                         </div>
                         <div class="form-group">
-                            <label>연락처 <span class="required">*</span></label>
-                            <div class="phone-inputs">
-                                <input type="text" name="phone1" maxlength="3" inputmode="numeric" pattern="[0-9]+" required> -
-                                <input type="text" name="phone2" maxlength="4" inputmode="numeric" pattern="[0-9]+" required> -
-                                <input type="text" name="phone3" maxlength="4" inputmode="numeric" pattern="[0-9]+" required>
-                            </div>
+                            <label for="area">현장 지역 <span class="required">*</span></label>
+                            <input type="text" id="area" name="address" placeholder="시·군·구까지만 입력 (예: 서울시 강남구)" required>
                         </div>
                         <div class="form-group">
-                            <label>연락처확인(오기입 방지) <span class="required">*</span></label>
-                            <div class="phone-inputs">
-                                <input type="text" name="phone_confirm1" maxlength="3" inputmode="numeric" pattern="[0-9]+" required> -
-                                <input type="text" name="phone_confirm2" maxlength="4" inputmode="numeric" pattern="[0-9]+" required> -
-                                <input type="text" name="phone_confirm3" maxlength="4" inputmode="numeric" pattern="[0-9]+" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>서비스 선택 <span class="required">*</span></label>
-                            <select name="service" required>
-                                <option value="">문의하실 서비스를 선택해주세요</option>
-                                <option value="특수청소">고독사/자살</option>
-                                <option value="특수청소">범죄현장</option>
-                                <option value="쓰레기집">쓰레기집 청소</option>
-                                <option value="화재침수">화재/침수 복구</option>
-                                <option value="유품정리">유품정리</option>
-                                <option value="기타">기타 문의</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>현장 지역 <span class="required">*</span></label>
-                            <input type="text" name="address" placeholder="시·군·구까지만 입력 (예: 서울시 강남구)" required>
-                        </div>
-                        <div class="form-group">
-                            <label>상세 내용</label>
-                            <textarea name="message" rows="4"
+                            <label for="note">상세 내용</label>
+                            <textarea id="note" name="message" rows="4"
                                 placeholder="필요한 작업과 요청사항만 적어주세요. 피해자 정보나 상세 주소는 입력하지 마세요."></textarea>
                         </div>
 
@@ -641,7 +645,7 @@
                     고객센터: 1800-1975 | 직통: 010-5544-0266</p>
                 <p class="mt-2">가장 참혹한 현장을 가장 평온한 일상으로 되돌려 놓겠습니다.</p>
             </div>
-            <div class="footer-copyright">
+            <div class="k-links"><a href="#about">회사소개 →</a><a href="#media">방송·언론 →</a><a href="cost.html">견적 기준 →</a></div><div class="footer-copyright">
                 <button id="pcViewBtn" class="pc-view-btn"><i class="ri-computer-line"></i> PC 버전으로 보기</button>
                 <div class="copyright-text">&copy; 김도영 특수청소. All rights reserved.</div>
             </div>
@@ -654,7 +658,113 @@
     </a>
 
     <!-- Scripts -->
-    <script src="js/script.js?v=20261202" defer></script>
+    <script>document.addEventListener('DOMContentLoaded', () => {
+    // 1. Mobile Menu Toggle
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileBtn.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
+            const icon = mobileBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('ri-menu-line');
+                icon.classList.add('ri-close-line');
+            } else {
+                icon.classList.remove('ri-close-line');
+                icon.classList.add('ri-menu-line');
+            }
+        });
+    }
+
+    // 2. Navbar Background on Scroll
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // 3. Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.trust-card, .media-content, .service-col, .timeline-item, .contact-container');
+    revealElements.forEach(el => el.classList.add('reveal'));
+
+    const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const revealPoint = 100;
+
+        revealElements.forEach(el => {
+            const revealTop = el.getBoundingClientRect().top;
+            if (revealTop < windowHeight - revealPoint) {
+                el.classList.add('active');
+            }
+        });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Trigger on load
+
+    // 4. Smooth Scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            navLinks.classList.remove('active'); // Close mobile menu if open
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+            if (mobileBtn) {
+                const icon = mobileBtn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('ri-close-line');
+                    icon.classList.add('ri-menu-line');
+                }
+            }
+
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+
+    // 9. PC Version Toggle
+    const pcViewBtns = document.querySelectorAll('#pcViewBtn, #heroPcViewBtn');
+    if (pcViewBtns.length > 0) {
+        // Update button text depending on current preference on load
+        let isPC = false;
+        try { isPC = localStorage.getItem('prefer-pc-version') === 'true'; } catch (_) {}
+        pcViewBtns.forEach(btn => {
+            if (isPC) {
+                btn.innerHTML = '<i class="ri-phone-line"></i> 모바일 버전으로 보기';
+            } else {
+                btn.innerHTML = '<i class="ri-computer-line"></i> PC 버전으로 보기';
+            }
+
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                try {
+                const currentlyPC = localStorage.getItem('prefer-pc-version') === 'true';
+                if (currentlyPC) {
+                    localStorage.setItem('prefer-pc-version', 'false');
+                } else {
+                    localStorage.setItem('prefer-pc-version', 'true');
+                }
+                // Reload to apply new viewport configuration immediately
+                window.location.reload();
+                } catch (_) { alert('브라우저 저장소를 사용할 수 없어 화면 모드를 변경할 수 없습니다.'); }
+            });
+        });
+    }
+});
+</script>
     <script id="homepage-scroll-motion-script">
         (function(){
             if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -690,6 +800,19 @@
             items.forEach(function(item){observer.observe(item);});
         })();
     </script>
-</body>
+<script>
+(function(){
+ function signal(channel,position){
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:'kim_contact_intent',contact_method:channel,contact_position:position});
+ }
+ document.addEventListener('click',function(e){
+  const a=e.target.closest('a[href]');if(!a)return;
+  const url=a.getAttribute('href');
+  const method=url.startsWith('tel:')?(url.includes('1800')?'phone_main':'phone_direct'):url.startsWith('https://pf.kakao.com/')?'kakao':'';
+  if(method)signal(method,a.closest('.navbar')?'header':a.closest('#home')?'hero':a.closest('.mobile-floating-call')?'floating':a.closest('#contact')?'contact':'body');
+ });
+})();
+</script></body>
 
 </html>
